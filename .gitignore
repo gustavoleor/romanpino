@@ -1,0 +1,3 @@
+apunte/build/pg/
+apunte/build/*.pdf
+apunte/build/__pycache__/
