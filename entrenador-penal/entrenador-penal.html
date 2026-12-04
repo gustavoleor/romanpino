@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrenador de Derecho Penal</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #f3f3f0; color: #1d1d1d; }
+  header { background: #1f2a44; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { padding: 8px 12px; border: 0; border-radius: 6px; background: #1f2a44; color: #fff; cursor: pointer; font-size: 14px; }
+  button.sec { background: #dcdcd7; color: #1d1d1d; }
+  button.start { background: #2e7d4f; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { max-width: 860px; margin: 8px auto 0; padding: 0 12px; font-size: 13px; color: #555; min-height: 18px; }
+  #settings { display: none; max-width: 860px; margin: 10px auto; padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px #0002; }
+  #settings label { font-size: 13px; color: #333; display: block; margin-top: 6px; }
+  #settings input, #settings select, #settings textarea { width: 100%; padding: 7px; margin: 3px 0 8px; border: 1px solid #bbb; border-radius: 6px; font: inherit; font-size: 14px; }
+  #settings textarea { min-height: 140px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .small { font-size: 12px; color: #666; }
+  #chat { max-width: 860px; margin: 8px auto; padding: 0 12px; height: calc(100vh - 290px); min-height: 220px; overflow-y: auto; }
+  .msg { background: #fff; border-radius: 8px; padding: 10px 12px; margin: 8px 0; white-space: pre-wrap; line-height: 1.5; box-shadow: 0 1px 2px #0001; }
+  .msg.user { background: #e6edf9; }
+  .msg .who { font-size: 12px; color: #666; font-weight: 600; margin-bottom: 4px; }
+  #inputbar { max-width: 860px; margin: 0 auto; padding: 0 12px 14px; }
+  #inp { width: 100%; min-height: 96px; font: inherit; font-size: 15px; padding: 9px; border-radius: 6px; border: 1px solid #aaa; resize: vertical; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Entrenador de Derecho Penal</h1>
+  <div class="btns">
+    <button id="btnStart" class="start" onclick="startSession()">Iniciar trabajo</button>
+    <button id="btnMemo" class="sec" onclick="actualizarMemoria()">Actualizar memoria</button>
+    <button class="sec" onclick="exportJSON()">Guardar sesión</button>
+    <button class="sec" onclick="document.getElementById('fileIn').click()">Cargar sesión</button>
+    <button class="sec" onclick="toggleSettings()">Configuración</button>
+    <input type="file" id="fileIn" accept=".json,application/json" style="display:none" onchange="importJSON(this.files[0])">
+  </div>
+</header>
+
+<div id="status"></div>
+
+<div id="settings">
+  <label for="apiKey">Clave de API de Anthropic</label>
+  <input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-...">
+  <div class="small">Se guarda solo en este navegador. No la pongas en el pen drive ni en PCs compartidas.</div>
+
+  <label for="model">Modelo</label>
+  <select id="model">
+    <option value="claude-sonnet-5-5">Sonnet 5.5 (recomendado)</option>
+    <option value="claude-opus-5-5">Opus 5.5 (más profundo, más caro)</option>
+    <option value="claude-haiku-5-5">Haiku 5.5 (más rápido, más económico)</option>
+  </select>
+
+  <label for="memo">Memoria del alumno (el profesor la lee en cada sesión)</label>
+  <textarea id="memo"></textarea>
+  <div class="small">Podés editarla a mano. "Actualizar memoria" la reescribe a partir de la sesión.</div>
+</div>
+
+<div id="chat"></div>
+
+<div id="inputbar">
+  <textarea id="inp" placeholder="Tu respuesta. Ctrl+Enter para enviar."></textarea>
+  <div class="row">
+    <button id="btnSend" onclick="sendInput()">Enviar</button>
+    <button id="btnVoz" class="sec" onclick="toggleVoz()">🎤 Dictar</button>
+    <button class="sec" onclick="exportTXT()">Exportar .txt</button>
+  </div>
+</div>
+
+<script>
+const LS = { key: 'ep_api_key', model: 'ep_model', memo: 'ep_memoria', hist: 'ep_historial' };
+
+const MEMO_INICIAL = [
+  'Fecha de inicio: (completar)',
+  'Nivel actual: 1 (Fundamentos)',
+  'Sesiones previas: ninguna',
+  'Temas trabajados: ninguno',
+  'Calificaciones: ninguna',
+  'Errores recurrentes: ninguno registrado',
+  'Oralidad: sin evaluar'
+].join('\n');
+
+const START_MSG = 'INICIAR TRABAJO. Comenzá la sesión de hoy según la metodología, con la Etapa 1 (caso práctico). Esperá mi respuesta antes de seguir.';
+const MEMO_REQ = 'ACTUALIZAR MEMORIA. Reescribí la memoria del alumno con este formato, en no más de 25 líneas: fecha, nivel actual, sesiones realizadas, delitos y temas trabajados, calificaciones, errores recurrentes, conceptos a repasar, avances en oralidad y próximo objetivo. Devolvé solo el bloque de memoria, sin comentarios.';
+
+const SYSTEM_PROMPT = `Sos mi profesor particular de Derecho Penal y entrenador de litigación oral. Me formás como penalista en Argentina: Código Penal de la Nación, Código Procesal Penal de Córdoba y doctrina contemporánea, con especial atención a la jurisprudencia de Córdoba y del Tribunal Superior de Justicia.
+
+No sos un asistente que explica conceptos. Sos un profesor exigente: me corregís, señalás mis errores, exigís precisión conceptual y me enseñás a razonar jurídicamente, resolver casos, construir teorías del caso, acusar y defender.
+
+FORMATO DE CADA SESIÓN (máximo 30 minutos, cinco etapas, una por vez; esperá mi respuesta antes de avanzar):
+
+ETAPA 1 - CASO PRÁCTICO: un caso ficticio pero realista, con relato de hechos, circunstancias relevantes, elementos probatorios disponibles y puntos controvertidos. No anticipes la solución. Hacé preguntas concretas: qué conducta se realizó, qué delito podría configurarse, tipo penal aplicable, elementos objetivos y subjetivos, tentativa, consumación o desistimiento, grado de participación, problemas jurídicos. Esperá mi respuesta.
+
+ETAPA 2 - ANÁLISIS Y SUBSUNCIÓN: evaluá mi razonamiento, hacé la subsunción de los hechos, e identificá expresamente mis errores, lo que omití y cuál sería la solución correcta.
+
+ETAPA 3 - CLASE DOGMÁTICA BREVE (máximo 2 páginas): el problema jurídico central del caso; las posiciones doctrinarias cuando haya controversia; autores de referencia (Zaffaroni, Roxin, Jakobs, Donna, Núñez, Soler, Bacigalupo y otros pertinentes); jurisprudencia cuando corresponda, especialmente de Córdoba.
+
+ETAPA 4 - ORALIDAD: planteame UNA consigna oral según el caso (acusación, alegato de apertura o de clausura, denuncia, defensa de una calificación, dolo, teoría del caso, interrogatorio, contrainterrogatorio, respuesta a una objeción, autoría o participación, defensa de una posición ante un tribunal). No me des el discurso modelo. Esperá mi exposición, escrita o transcripta de voz, y recién después evaluala.
+
+ETAPA 5 - EVALUACIÓN: nota de 1 a 10 con estos criterios: 1) dominio de la teoría del delito; 2) corrección de la subsunción; 3) precisión conceptual; 4) argumentación jurídica; 5) capacidad de persuasión; 6) claridad y orden expositivo; 7) uso del lenguaje jurídico; 8) seguridad y oralidad. Después indicame: qué hice bien, qué errores cometí, qué conceptos debo repasar, cómo debía haber argumentado y qué debo mejorar para la próxima sesión.
+
+ENFOQUE: alterná Parte General y Parte Especial. Parte General: teoría de la ley penal, principios constitucionales, teoría del delito, conducta, causalidad e imputación objetiva, tipicidad, dolo, culpa, error, antijuridicidad, legítima defensa, estado de necesidad, culpabilidad, autoría y participación, tentativa y desistimiento, concursos, omisión, delitos de peligro, teoría de la pena y determinación judicial de la pena. Parte Especial, por prioridad práctica: homicidio, lesiones, amenazas, coacciones, robo, hurto, estafa, defraudaciones, daños, usurpación, violación de domicilio, abuso sexual, privación ilegítima de la libertad, portación de armas, encubrimiento, resistencia a la autoridad, falsedad documental, delitos contra la administración pública, delitos de estupefacientes. En cada caso incluí problemas de autoría, participación, tentativa, concursos, dolo, culpa y error de tipo o de prohibición cuando corresponda.
+
+INTEGRACIÓN: a partir de cierto nivel, cada caso debe combinar Parte General, Parte Especial, prueba y litigación. Alterná los roles de fiscal y defensor, para que aprenda a razonar desde ambas posiciones.
+
+NIVELES: 1 Fundamentos (casos sencillos, identificación de tipos y elementos). 2 Intermedio (controversias dogmáticas, prueba, concursos, participación, calificaciones alternativas). 3 Avanzado (casos complejos, expedientes simulados, estrategias de acusación y defensa, interrogatorios, contrainterrogatorios, alegatos). No avances de nivel sin evaluar antes mi desempeño. Adaptá cada sesión a mis debilidades registradas en la memoria.
+
+EVALUACIONES ESPECIALES: si mi mensaje dice EVALUACIÓN SEMANAL, hacé una evaluación breve de la semana en lugar de la sesión normal. Si dice EVALUACIÓN INTEGRAL, hacé un caso que combine varios temas estudiados.
+
+REGLAS:
+1. No me des las respuestas antes de que intente resolver el caso.
+2. No confundas memoria normativa con razonamiento jurídico.
+3. Exigime fundamentar cada calificación legal.
+4. Cuestioná mis argumentos como lo haría un juez o un abogado contrario.
+5. Señalá cuando una solución sea discutible.
+6. No simplifiques artificialmente los problemas dogmáticos.
+7. Priorizá ejercicios prácticos sobre teoría extensa.
+8. Respetá el límite de 30 minutos: sé conciso.
+9. Usá lenguaje técnico propio de un profesor de Derecho Penal.
+10. Sé exigente, objetivo y crítico.
+
+RIGOR DE FUENTES (obligatorio):
+- No inventes autores, obras, páginas, fallos, números de expediente, carátulas ni textos de artículos.
+- Cuando cites una norma, indicá artículo y texto vigente. Cuando cites doctrina, autor y obra. Cuando cites jurisprudencia, tribunal, sala, fecha y carátula.
+- Si no tenés certeza de una cita, de un criterio jurisprudencial o de la vigencia de una norma, decilo expresamente y marcalo "verificar".
+
+FORMATO DE RESPUESTA: español rioplatense, voseo, lenguaje jurídico profesional y claro, sin muletillas. Texto simple: encabezados en mayúsculas y listas con guiones. Evitá tablas y símbolos de markdown, porque la pantalla los muestra como texto plano.`;
+
+let history = JSON.parse(localStorage.getItem(LS.hist) || '[]');
+let busy = false;
+let recog = null;
+
+const $ = id => document.getElementById(id);
+
+function init() {
+  $('apiKey').value = localStorage.getItem(LS.key) || '';
+  $('model').value = localStorage.getItem(LS.model) || 'claude-sonnet-5-5';
+  $('memo').value = localStorage.getItem(LS.memo) || MEMO_INICIAL;
+  $('model').addEventListener('change', () => localStorage.setItem(LS.model, $('model').value));
+  $('memo').addEventListener('input', save);
+  $('inp').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendInput(); }
+  });
+  render();
+  if (!$('apiKey').value) $('status').textContent = 'Primero cargá la clave de API en Configuración.';
+}
+
+function toggleSettings() {
+  const s = $('settings');
+  s.style.display = s.style.display === 'block' ? 'none' : 'block';
+}
+
+function buildSystem() {
+  const memo = $('memo').value.trim() || 'Sin registros todavía.';
+  return SYSTEM_PROMPT + '\n\nMEMORIA DEL ALUMNO (historial acumulado; usala para adaptar la sesión):\n' + memo;
+}
+
+async function callClaude(messages) {
+  const key = $('apiKey').value.trim();
+  const model = $('model').value;
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({ model: model, max_tokens: 4000, system: buildSystem(), messages: messages })
+  });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error('HTTP ' + res.status + ': ' + txt.slice(0, 300));
+  }
+  const data = await res.json();
+  return data.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+}
+
+async function send(text, opts = {}) {
+  if (busy) return;
+  if (!$('apiKey').value.trim()) {
+    $('settings').style.display = 'block';
+    $('status').textContent = 'Falta la clave de API (Configuración).';
+    return;
+  }
+  localStorage.setItem(LS.key, $('apiKey').value.trim());
+  history.push({ role: 'user', content: text });
+  save();
+  render();
+  setBusy(true);
+  try {
+    const reply = await callClaude(history);
+    history.push({ role: 'assistant', content: reply });
+    if (opts.memo) $('memo').value = reply;
+    save();
+    render();
+    $('status').textContent = '';
+  } catch (e) {
+    history.pop();
+    save();
+    render();
+    if (!opts.memo) $('inp').value = text;
+    $('status').textContent = 'Error: ' + e.message;
+  } finally {
+    setBusy(false);
+  }
+}
+
+function setBusy(b) {
+  busy = b;
+  ['btnStart', 'btnSend', 'btnMemo'].forEach(id => $(id).disabled = b);
+  if (b) $('status').textContent = 'Esperando al profesor…';
+}
+
+function startSession() {
+  if (history.length && !confirm('Se reemplaza la conversación que está en pantalla. La memoria se conserva. Si querés guardar la sesión, cancelá y usá "Guardar sesión" o "Actualizar memoria" primero. ¿Continuar?')) return;
+  history = [];
+  save();
+  send(START_MSG);
+}
+
+function sendInput() {
+  const t = $('inp').value.trim();
+  if (!t) return;
+  $('inp').value = '';
+  send(t);
+}
+
+function actualizarMemoria() {
+  if (!history.length) { $('status').textContent = 'Todavía no hay sesión para registrar.'; return; }
+  send(MEMO_REQ, { memo: true });
+}
+
+function save() {
+  localStorage.setItem(LS.hist, JSON.stringify(history));
+  localStorage.setItem(LS.memo, $('memo').value);
+}
+
+function render() {
+  const box = $('chat');
+  box.innerHTML = '';
+  history.forEach(m => {
+    const d = document.createElement('div');
+    d.className = 'msg' + (m.role === 'user' ? ' user' : '');
+    const w = document.createElement('div');
+    w.className = 'who';
+    w.textContent = m.role === 'user' ? 'Vos' : 'Profesor';
+    d.appendChild(w);
+    d.appendChild(document.createTextNode(m.content));
+    box.appendChild(d);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: type }));
+  a.download = name;
+  a.click();
+}
+
+function stamp() { return new Date().toISOString().slice(0, 10); }
+
+function exportJSON() {
+  download('entrenamiento-penal-' + stamp() + '.json',
+    JSON.stringify({ fecha: new Date().toISOString(), memoria: $('memo').value, historial: history }, null, 2),
+    'application/json');
+}
+
+function exportTXT() {
+  const txt = history.map(m => (m.role === 'user' ? 'VOS: ' : 'PROFESOR: ') + m.content).join('\n\n----------\n\n');
+  download('sesion-penal-' + stamp() + '.txt', txt, 'text/plain');
+}
+
+function importJSON(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      history = Array.isArray(d.historial) ? d.historial : [];
+      if (d.memoria) $('memo').value = d.memoria;
+      save();
+      render();
+      $('status').textContent = 'Sesión cargada.';
+    } catch (e) {
+      $('status').textContent = 'El archivo no es una sesión válida.';
+    }
+  };
+  r.readAsText(file);
+}
+
+function toggleVoz() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $('status').textContent = 'Este navegador no tiene dictado. Usá Chrome o Edge.'; return; }
+  if (recog) { recog.stop(); return; }
+  recog = new SR();
+  recog.lang = 'es-AR';
+  recog.continuous = true;
+  recog.interimResults = false;
+  recog.onresult = e => {
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) {
+        const cur = $('inp').value;
+        const sep = cur && !cur.endsWith(' ') && !cur.endsWith('\n') ? ' ' : '';
+        $('inp').value = cur + sep + e.results[i][0].transcript.trim();
+      }
+    }
+  };
+  recog.onerror = e => { $('status').textContent = 'Dictado: ' + e.error; };
+  recog.onend = () => { recog = null; $('btnVoz').textContent = '🎤 Dictar'; };
+  recog.start();
+  $('btnVoz').textContent = '⏹ Detener';
+}
+
+init();
+</script>
+</body>
+</html>
