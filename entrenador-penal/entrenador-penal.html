@@ -50,12 +50,26 @@
   <input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-...">
   <div class="small">Se guarda solo en este navegador. No la pongas en el pen drive ni en PCs compartidas.</div>
 
-  <label for="model">Modelo</label>
+  <label for="provider">Proveedor</label>
+  <select id="provider" onchange="applyProvider()">
+    <option value="claude">Claude (API de Anthropic, de pago por uso)</option>
+    <option value="ollama">Ollama (local, gratis)</option>
+  </select>
+
+  <label for="model">Modelo de Claude</label>
   <select id="model">
     <option value="claude-sonnet-5-5">Sonnet 5.5 (recomendado)</option>
     <option value="claude-opus-5-5">Opus 5.5 (más profundo, más caro)</option>
     <option value="claude-haiku-5-5">Haiku 5.5 (más rápido, más económico)</option>
   </select>
+
+  <div id="ollamaBox" style="display:none">
+    <label for="ollamaUrl">Dirección de Ollama</label>
+    <input type="text" id="ollamaUrl" placeholder="http://localhost:11434">
+    <label for="ollamaModel">Nombre del modelo en Ollama</label>
+    <input type="text" id="ollamaModel" placeholder="por ejemplo: qwen2.5:14b">
+    <div class="small">Si el navegador bloquea la conexión (error 403), configurá la variable OLLAMA_ORIGINS con el valor * y reiniciá Ollama.</div>
+  </div>
 
   <label for="memo">Memoria del alumno (el profesor la lee en cada sesión)</label>
   <textarea id="memo"></textarea>
@@ -141,8 +155,15 @@ const $ = id => document.getElementById(id);
 function init() {
   $('apiKey').value = localStorage.getItem(LS.key) || '';
   $('model').value = localStorage.getItem(LS.model) || 'claude-sonnet-5-5';
+  $('provider').value = localStorage.getItem('ep_provider') || 'claude';
+  $('ollamaUrl').value = localStorage.getItem('ep_ollama_url') || 'http://localhost:11434';
+  $('ollamaModel').value = localStorage.getItem('ep_ollama_model') || '';
   $('memo').value = localStorage.getItem(LS.memo) || MEMO_INICIAL;
+  applyProvider();
   $('model').addEventListener('change', () => localStorage.setItem(LS.model, $('model').value));
+  $('provider').addEventListener('change', () => localStorage.setItem('ep_provider', $('provider').value));
+  $('ollamaUrl').addEventListener('change', () => localStorage.setItem('ep_ollama_url', $('ollamaUrl').value.trim()));
+  $('ollamaModel').addEventListener('change', () => localStorage.setItem('ep_ollama_model', $('ollamaModel').value.trim()));
   $('memo').addEventListener('input', save);
   $('inp').addEventListener('keydown', e => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendInput(); }
@@ -161,7 +182,35 @@ function buildSystem() {
   return SYSTEM_PROMPT + '\n\nMEMORIA DEL ALUMNO (historial acumulado; usala para adaptar la sesión):\n' + memo;
 }
 
+function applyProvider() {
+  const ollama = $('provider').value === 'ollama';
+  $('ollamaBox').style.display = ollama ? 'block' : 'none';
+  $('model').disabled = ollama;
+}
+
+async function callOllama(messages) {
+  const base = ($('ollamaUrl').value.trim() || 'http://localhost:11434').replace(/\/$/, '');
+  const model = $('ollamaModel').value.trim();
+  if (!model) throw new Error('Falta el nombre del modelo de Ollama en Configuración.');
+  const res = await fetch(base + '/api/chat', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      model: model,
+      stream: false,
+      messages: [{ role: 'system', content: buildSystem() }].concat(messages)
+    })
+  });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error('Ollama HTTP ' + res.status + ': ' + txt.slice(0, 200));
+  }
+  const data = await res.json();
+  return ((data.message && data.message.content) || '').trim();
+}
+
 async function callClaude(messages) {
+  if ($('provider').value === 'ollama') return callOllama(messages);
   const key = $('apiKey').value.trim();
   const model = $('model').value;
   const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -184,12 +233,12 @@ async function callClaude(messages) {
 
 async function send(text, opts = {}) {
   if (busy) return;
-  if (!$('apiKey').value.trim()) {
+  if ($('provider').value === 'claude' && !$('apiKey').value.trim()) {
     $('settings').style.display = 'block';
-    $('status').textContent = 'Falta la clave de API (Configuración).';
+    $('status').textContent = 'Falta la clave de API (Configuración), o elegí Ollama.';
     return;
   }
-  localStorage.setItem(LS.key, $('apiKey').value.trim());
+  if ($('provider').value === 'claude') localStorage.setItem(LS.key, $('apiKey').value.trim());
   history.push({ role: 'user', content: text });
   save();
   render();
