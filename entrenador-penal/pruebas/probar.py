@@ -132,6 +132,24 @@ class App(unittest.TestCase):
         for x in ("¿No es cierto que mintió?", "Usted no lo vio, ¿verdad?", "¿Es cierto que estaba oscuro?", "Había poca luz, ¿no?"): self.assertTrue(nu.RE_SUGESTIVA.search(x), x)
         for x in ("¿A qué distancia estaba?", "¿Qué escribió en el acta?", "¿Cómo era la luz de la cuadra?", "¿Vio el rostro o no lo vio?"): self.assertFalse(nu.RE_SUGESTIVA.search(x), x)
 
+    def test_caso_nuevo_sin_derecho_inventado(self):
+        """Con IA local, el derecho de un caso nuevo nunca sale del modelo."""
+        hechos = "El 3 de mayo a las 22, en barrio Alberdi, Tomás forcejeó con la oficial Vera cuando ella le pidió el documento. " * 3
+        falsa = lambda *a: dict(titulo="Forcejeo en Alberdi", hechos=hechos + "Es una rebelión del artículo 238 ter.", prueba=["Video de un vecino", "Declaración de Vera", "El art. 999 lo prueba"], clase="INVENTADA")
+        p, e = ia.preguntar, ia.estado; ia.preguntar, ia.estado = falsa, lambda c: dict(lista=True, motivo="", modelos=[])
+        try: c = nu.generar_caso(tema=nu.PRACTICA["temas"][0]["id"])
+        finally: ia.preguntar, ia.estado = p, e
+        self.assertNotIn("238 ter", c["hechos"]); self.assertEqual(len(c["prueba"]), 2)
+        self.assertNotIn("INVENTADA", c["clase"]); self.assertEqual(c["fiscal"], nu.GUIA["fiscal"])
+
+    def test_pistas_del_relato(self):
+        for rx, arts in nu.PISTAS:
+            for a in nu.re.findall(r"\d+(?: bis)?", arts): self.assertTrue(nu.existe("cp:" + a), a)
+        r = nu._pistas("Raúl discutió con Omar. Omar le tiró un ladrillo y Raúl lo empujó. Se quebró la muñeca.")
+        self.assertEqual(r, ["cp:89", "cp:90", "cp:91", "cp:34", "cp:35"])
+        self.assertEqual(nu._pistas("Me sacó el celular a punta de pistola."), ["cp:164", "cp:166", "cp:167", "cp:162", "cp:163", "cp:189 bis"])
+        self.assertEqual(nu._pistas("Vendió un terreno que no era suyo."), [])
+
     def test_material_propio(self):
         i = pedir("POST", "/api/material?nombre=apunte.txt", "Apunte sobre la prevaricación jurisdiccional estudiada en clase, con ejemplos varios.".encode())[1]["id"]
         self.assertEqual(nu.buscar("prevaricación jurisdiccional apunte", 1)[0]["tipo"], "material")

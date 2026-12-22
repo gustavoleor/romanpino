@@ -28,7 +28,10 @@ La parte oral nunca pasa de 15 minutos. El programa tiene 12 casos que alternan 
 
 - **Fuentes.** Las normas tienen texto literal (Código Penal, Constitución y ley 23.737 de InfoLeg; CPP de Córdoba de SAIJ). Las síntesis de los 11 fallos de la Corte fueron escritas para esta app. Control hecho en diciembre de 2026: verificá la vigencia antes de citar en un escrito.
 - **Lo que no tiene.** No hay fallos del TSJ de Córdoba ni doctrina: no se pudieron verificar. Podés cargar los tuyos en Biblioteca.
-- **La IA se equivoca.** El modelo local es chico. La app comprueba que las frases que te atribuye las hayas dicho y marca las citas que no reconoce, pero el criterio jurídico final es tuyo.
+- **La IA local no corrige derecho.** El modelo es chico y se equivoca. En los 12 casos del programa, los puntos clave y los errores jurídicos ya están escritos; la IA busca si los dijiste y comenta cómo hablaste. Si marca algo mal, usá «Corregir a la IA».
+- **Casos nuevos y casos tuyos.** La IA local solo inventa hechos y prueba, u ordena los de tu relato. La clase es el texto literal de las normas y te indica qué clases del programa repasar; se corrige con una guía general. Con una IA en la nube, la clase sí la escribe la IA: controlala siempre.
+- **«Preguntar al profe» lo responde la IA.** Usa las fuentes de la app, pero puede equivocarse. Verificá antes de usarlo.
+- **Preguntas sugestivas.** El art. 132 del CPP de Córdoba las prohíbe. Por eso el simulador las rechaza también en el contraexamen, aunque la técnica de litigación más difundida las use.
 - **Los puntajes son orientativos.** Sirven para compararte con vos mismo.
 - **Privacidad.** Todo queda en la carpeta `mis_datos`. Copiala para hacer una copia de seguridad. Solo sale información de tu computadora si en Ajustes elegís la IA en la nube, el reconocimiento de voz del navegador o una voz marcada como «usa internet».
 

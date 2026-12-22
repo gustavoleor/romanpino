@@ -307,7 +307,7 @@ def vista(s):
         v["fuentes"] = [fuente(r) for r in a["fuentes"]]
     else:
         c = caso(s["ref"]); pieza = PRACTICA["piezas"][c["pieza"]]
-        v["caso"] = {k: c.get(k) for k in ("titulo", "parte", "delito", "hechos", "prueba", "generado", "propio")}
+        v["caso"] = {k: c.get(k) for k in ("titulo", "parte", "delito", "hechos", "prueba", "generado", "propio")}; v["caso"]["fija"] = bool(c.get("generado") and c["errores"] == GUIA["errores"])
         v["caso"]["pieza"] = pieza["nombre"]
         if paso >= 1:
             v["clase"] = dict(pregunta=c["pregunta"], texto=c["clase"], fuentes=[fuente(r) for r in c["fuentes"]], avisos=c.get("avisos", []))
@@ -602,6 +602,56 @@ def preguntar_profe(q):
 
 
 # ---------- casos nuevos ----------
+GUIA = dict(
+    fiscal=["Fija el hecho con día, hora, lugar, autor y acción, antes de calificarlo.", "Relaciona cada afirmación con una prueba concreta del caso.", "Encuadra el hecho en una norma y explica cada elemento del tipo con los hechos.", "Se hace cargo de la prueba o del argumento que favorece a la defensa.", "Formula una petición concreta al tribunal."],
+    defensa=["Dice en una frase cuál es la teoría de la defensa.", "Señala qué afirmación de la acusación no tiene prueba suficiente, y por qué.", "Discute con hechos del caso un elemento de la imputación.", "Se hace cargo de la prueba más perjudicial.", "Formula una petición principal concreta y, si corresponde, una subsidiaria."],
+    errores=["Calificar antes de describir el hecho.", "Decir «está probado» sin nombrar la prueba.", "Terminar sin una petición concreta."],
+    tribunal=["¿Cuál es el punto más débil de su postura y cómo lo responde?", "¿Qué pide en concreto y en qué norma lo funda?"])
+
+
+# Palabras del relato -> normas para mirar primero. Es una orientación, no una calificación.
+PISTAS = [(r"abus[oó]\w* sexual|\bviol(?:ó|aci[oó]n)\b(?! de domicilio)|manose", "119"),
+          (r"\bmat(?:ó|ar)\b|muri[oó]|muert|fallec|homicid|asesin", "79 80 81"),
+          (r"choc[oó]|atropell|embist|sem[aá]foro|conduc[ií]|manejaba|siniestro vial|accidente de tr[aá]nsito", "94 94 bis 84 bis"),
+          (r"golpe|quebr|fractur|herid|hiri[oó]|lesion|lastim|curaci[oó]n|cort[oó] con|empuj", "89 90 91"),
+          (r"\brob[oó]\w*|asalt|arrebat|a punta de|encañon", "164 166 167"), (r"hurt|sustra|se llev[oó]|sac[oó] (?:el|la|un|una) (?:celular|tel[eé]fono|billetera|cartera|bici\w*|moto)", "162 163"),
+          (r"amenaz|te voy a matar|intimid", "149 bis"), (r"estaf|enga[ñn]|cheque|transferencia|fraud", "172 173"),
+          (r"polic[ií]a .{0,60}(?:resisti|forceje|desobede)|(?:resisti|forceje|desobede).{0,60}polic", "237 239"), (r"\barma|rev[oó]lver|pistola|escopeta|municion", "189 bis"),
+          (r"\brompi[oó]|dañ[oó]\b|destroz", "183"), (r"entr[oó] (?:a|en) (?:la|su|mi) (?:casa|vivienda|domicilio)|violaci[oó]n de domicilio", "150"), (r"defend|le tir[oó]|atac[oó] primero|empez[oó] primero|agredi[oó] primero", "34 35")]
+
+
+def _pistas(relato):
+    out = []
+    for rx, arts in PISTAS:
+        if re.search(rx, relato, re.I): out += ["cp:" + a for a in re.findall(r"\d+(?: bis)?", arts)]
+    return list(dict.fromkeys(out))
+
+
+def _clase_segura(refs):
+    """Sin dogmática generada: dice el límite, da un método y remite a las clases controladas que usan esas normas."""
+    propias = {r for r in refs if r.startswith("cp:")}
+    rel = [c for c in PROGRAMA if propias & set(c["fuentes"])][:3]
+    return ("## Cómo trabajar este caso\nEste caso no tiene una clase escrita y controlada, y la app no la inventa. Leé las normas de abajo, que son texto literal, y verificá si son las que corresponden.\n\n"
+            "Para cada norma, separá los elementos del tipo y poné al lado el hecho que lo cumple y la prueba que lo demuestra. El elemento que quede sin hecho o sin prueba es el punto discutible del caso." +
+            ("" if propias else "\n\nNo reconocí en tu relato ninguna figura del Código Penal. Podés volver a crear el caso e indicar los artículos.") +
+            ("\n\n## Clases del programa que ayudan\nTratan alguna de estas normas: " + "; ".join(f"«{c['titulo']}» ({c['delito'][0].lower() + c['delito'][1:].rstrip('.')})" for c in rel) + "." if rel else ""))
+
+
+def _hechos_con_ia(cfg, t, relato):
+    if not t:
+        r = ia.preguntar(cfg, "Ordenás información. No agregás nada que no esté en el texto y no opinás sobre derecho.", f"RELATO:\n{relato[:9000]}\n\n«titulo»: hasta 7 palabras que describan el hecho. «prueba»: solo los elementos de prueba que el relato menciona (testigos, documentos, objetos, pericias, cámaras).",
+                         _obj(titulo=S, prueba=_lista(S, 0, 8)), .1, 500)
+        pr = [_limpio(x, 300) for x in r.get("prueba", []) if _limpio(x)]
+        return dict(titulo=_limpio(r.get("titulo"), 90) or "Mi caso", prueba=pr or ["La que surja de tu relato."])
+    r = ia.preguntar(cfg, "Escribís hechos ficticios para ejercicios. Contás solo qué pasó, en orden cronológico y con frases cortas. Nunca opinás sobre derecho ni nombrás delitos, artículos, penas ni lo que piden las partes.",
+                     f"Inventá un hecho ficticio y verosímil en la ciudad de Córdoba para practicar este tema: {t['titulo']}.\nUn solo acusado y un solo hecho. «hechos»: 80 a 130 palabras con fecha, hora, lugar, qué hizo el acusado y cómo intervino la policía. Usá nombres de pila inventados, sin iniciales. "
+                     "«prueba»: 4 elementos coherentes con esos hechos; dos perjudican al acusado y dos dejan una duda a su favor. «titulo»: hasta 7 palabras, descriptivo.", _obj(titulo=S, hechos=S, prueba=_lista(S, 4, 4)), .5, 900)
+    hechos = " ".join(f for f in re.split(r"(?<=[.!?])\s+", _limpio(r.get("hechos"), 3000)) if not _con_derecho(f))
+    pr = [x for y in r.get("prueba", []) if (x := _limpio(y, 300)) and not _con_derecho(x)]
+    if len(hechos.split()) < 35 or len(pr) < 2: raise ia.ErrorIA("La IA devolvió un caso incompleto. Probá de nuevo.")
+    return dict(titulo=_limpio(r.get("titulo"), 90) or t["titulo"], hechos=hechos, prueba=pr)
+
+
 def generar_caso(tema=None, relato="", rol="fiscal", pieza="alegato_clausura", articulos=""):
     cfg = config(); propio = bool(relato.strip())
     if pieza not in PRACTICA["piezas"] or pieza in ("habla", "interrogatorio", "contraexamen"): pieza = "alegato_clausura"
@@ -611,20 +661,19 @@ def generar_caso(tema=None, relato="", rol="fiscal", pieza="alegato_clausura", a
     if propio and len(relato.split()) < 25: raise Aviso("Contá el caso con un poco más de detalle (al menos 25 palabras).")
     if propio:
         pedidos = [r for m in re.findall(tx.NUM, articulos, re.I) if existe(r := "cp:" + re.sub(r"\s+", " ", m.lower()))]
-        refs = pedidos or [f["ref"] for f in buscar(relato, 5, "cp:")]
+        refs = pedidos or _pistas(relato)[:6]
         refs += [r for r in ("cppcba:193", "cppcba:406") if r not in refs]
     else:
         refs = t["fuentes"] + ["cppcba:193", "cppcba:406"]
     refs = refs[:8]
     base = dict(id=nuevo_id("caso"), rol=rol, pieza=pieza, minutos=8, fuentes=refs, generado=True, propio=propio, creado=ahora(), parte=t["parte"] if t else "Caso propio", delito=t["titulo"] if t else "Caso propio", avisos=[])
     est = ia.estado(cfg)
-    if not est["lista"]:
-        if not propio: raise Aviso("Para crear un caso nuevo hace falta la IA. " + est["motivo"])
-        c = dict(base, titulo="Mi caso del " + dt.date.today().strftime("%d/%m/%Y"), hechos=relato.strip(), prueba=["La que surja de tu relato."], pregunta="¿Cuál es la cuestión de hecho o de derecho que decide el caso?",
-                 clase="## Sin clase automática\nLa IA no está disponible, por eso no hay desarrollo dogmático de este caso. Abajo tenés el texto literal de los artículos relacionados. Revisá si son los correctos.",
-                 fiscal=["Fija el hecho con precisión.", "Relaciona cada hecho con una prueba.", "Encuadra el hecho en una norma vigente.", "Responde el mejor argumento contrario.", "Formula una petición concreta."],
-                 errores=["Calificar antes de describir el hecho."], tribunal=["¿Cuál es la prueba más débil de su postura?", "¿Qué pide en concreto?"], guion="")
-        c["defensa"] = c["fiscal"]
+    if not est["lista"] and not propio: raise Aviso("Para crear un caso nuevo hace falta la IA. " + est["motivo"])
+    if not est["lista"] or cfg["ia"] != "nube":
+        # Un modelo local chico no puede escribir derecho: a lo sumo aporta hechos y prueba. El resto es fijo o ya controlado.
+        c = dict(base, titulo="Mi caso del " + dt.date.today().strftime("%d/%m/%Y"), hechos=relato.strip(), prueba=["La que surja de tu relato."], pregunta="¿Cuál es la cuestión de hecho o de derecho que decide el caso? Definila vos con las normas de abajo.",
+                 clase=_clase_segura(refs), fiscal=GUIA["fiscal"], defensa=GUIA["defensa"], errores=GUIA["errores"], tribunal=GUIA["tribunal"], guion="")
+        if est["lista"]: c.update(_hechos_con_ia(cfg, t, relato))
         _escribir(MIS / "casos" / f"{c['id']}.json", c)
         return c
     fu = _fuentes_txt(refs, 1400, 9000)
