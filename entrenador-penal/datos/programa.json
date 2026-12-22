@@ -1,0 +1,641 @@
+[
+ {
+  "id": "s01",
+  "titulo": "Robo con arma que nunca apareció",
+  "parte": "Especial",
+  "delito": "Robo calificado por el uso de armas",
+  "rol": "fiscal",
+  "pieza": "alegato_clausura",
+  "minutos": 8,
+  "hechos": "El 14 de marzo, a las 21.40, Marina R. (34 años) esperaba el colectivo en una parada de barrio Alta Córdoba. Un hombre se le acercó, le apoyó en el costado un objeto que ella describió como «un revólver negro, corto» y le dijo: «Dame el teléfono y no grites». Le quitó el celular y la cartera y escapó a pie.\nOcho minutos después y a cinco cuadras, un patrullero detuvo a Damián C. (26 años). Llevaba el celular de la víctima. No tenía la cartera ni arma alguna. Damián declaró que había comprado el teléfono «recién, a un pibe en la esquina».",
+  "prueba": [
+   "Testimonio de Marina R.: describe el arma, la ropa (campera roja con capucha) y la voz del autor. Dice que vio el arma «dos o tres segundos».",
+   "Testimonio del cabo Luna: detuvo a Damián C. a cinco cuadras, agitado, con campera roja, ocho minutos después del hecho.",
+   "Acta de secuestro del celular, reconocido por la víctima.",
+   "Cámara de un comercio: se ve a un hombre de campera roja que corre. No se distingue el rostro ni un arma.",
+   "Rastrillaje de la zona con resultado negativo: el arma no se encontró."
+  ],
+  "pregunta": "Probados el apoderamiento y la autoría, ¿qué figura corresponde si el arma de fuego no fue secuestrada y su aptitud para el disparo no pudo acreditarse?",
+  "clase": "## El problema\nEl arma no secuestrada plantea dos preguntas distintas que conviene no mezclar. La primera es de hecho: ¿hubo un arma? La segunda es de encuadre: si la hubo, ¿qué puede afirmarse sobre su aptitud para disparar? De la respuesta depende una diferencia de pena muy grande.\n\n## La escalera del robo\nEl robo simple exige apoderamiento ilegítimo de una cosa mueble ajena, con fuerza en las cosas o violencia física en las personas ([[cp:164]]). La violencia puede ser anterior, concomitante o posterior, si procura la impunidad.\n\nEl uso de armas agrava el hecho en [[cp:166]]. El inciso 2 contiene tres escalones:\n- **Robo con armas:** cinco a quince años.\n- **Arma de fuego:** esa escala se eleva en un tercio, en su mínimo y en su máximo. Es decir, de seis años y ocho meses a veinte años.\n- **Arma de fuego cuya aptitud para el disparo no pudiera tenerse de ningún modo por acreditada, o arma de utilería:** tres a diez años.\n\nEl tercer escalón es la respuesta del legislador al arma que no aparece. No premia al autor que la descarta: reconoce que la intimidación existió, pero que el peligro real de disparo no quedó probado.\n\n## La prueba de la aptitud\nLa ley dice «de ningún modo». Por eso la falta de secuestro no cierra sola la discusión. En Córdoba rige la libertad probatoria ([[cppcba:192]]): la aptitud podría surgir de otros medios, como un disparo efectuado en el hecho, una vaina o un impacto. Si no hay nada de eso, insistir con la escala más alta debilita la credibilidad de toda la acusación.\n\nEl artículo 41 bis no se acumula en este caso: su segundo párrafo excluye la agravante cuando el arma ya está contemplada como elemento constitutivo o calificante del delito ([[cp:41 bis]]).\n\n## Autoría: valorar en conjunto\nHay un testigo directo de la violencia y varios indicios de autoría: cercanía de tiempo y lugar, vestimenta, estado físico y tenencia del objeto robado. Las pruebas se valoran según la sana crítica racional ([[cppcba:193]]). La Corte descalificó el examen de indicios en forma fragmentaria y aislada en [[f:martinez]]. Allí también señaló que la duda no puede ser pura subjetividad.\n\nLa defensa hará lo contrario: tomará cada indicio por separado y ofrecerá una explicación alternativa, la compra callejera. Si esa alternativa fuera razonable y no pudiera descartarse, operaría la regla de la duda sobre las cuestiones de hecho ([[cppcba:406]]) y subsistiría, a lo sumo, la discusión sobre el encubrimiento ([[cp:277]]). Ese encuadre exige a su vez cuidar la congruencia con el hecho acusado.\n\n## Cómo se litiga\nQuien acusa gana autoridad si reconoce la debilidad antes que la defensa: «El arma no apareció. Por eso no pido la escala del arma apta». La concesión estratégica protege lo esencial, que es la autoría y la violencia intimidatoria.",
+  "fuentes": [
+   "cp:164",
+   "cp:166",
+   "cp:41 bis",
+   "cp:277",
+   "cppcba:192",
+   "cppcba:193",
+   "cppcba:406",
+   "f:martinez"
+  ],
+  "fiscal": [
+   "Fija el hecho con día, hora, lugar y acción, antes de calificar.",
+   "Prueba la violencia con el relato de la víctima (arma apoyada en el costado).",
+   "Une los indicios de autoría: ocho minutos, cinco cuadras, campera roja, agitación y celular secuestrado.",
+   "Reconoce que el arma no se secuestró y encuadra en el tercer párrafo del art. 166 inc. 2 CP (tres a diez años).",
+   "Refuta la versión de la compra callejera por inverosímil en ese lapso."
+  ],
+  "defensa": [
+   "Ataca la observación del arma: dos o tres segundos, de noche y bajo tensión.",
+   "Ofrece una explicación alternativa para la tenencia del celular y muestra que no fue descartada.",
+   "Señala lo que falta: arma, cartera, rostro en la cámara y rueda de reconocimiento.",
+   "Plantea subsidiariamente robo simple (art. 164) o encubrimiento (art. 277).",
+   "Invoca la duda del art. 406 CPP Córdoba sobre hechos concretos, no como fórmula."
+  ],
+  "errores": [
+   "Pedir la escala del arma de fuego apta sin prueba de la aptitud.",
+   "Sumar el art. 41 bis cuando el arma ya califica el robo.",
+   "Decir «está probado» sin nombrar la prueba."
+  ],
+  "tribunal": [
+   "Doctor/a, si la cámara no muestra el arma, ¿en qué funda usted que existió?",
+   "¿Qué pena solicita en concreto y por qué?"
+  ],
+  "guion": "Señores jueces: ocho minutos y cinco cuadras. Esa es la distancia entre el arma apoyada en el costado de Marina y el teléfono de Marina en el bolsillo del acusado. Voy a tratar tres puntos: qué pasó, quién fue y cómo se llama legalmente lo que hizo. […] El arma no apareció, y por eso no les pido la pena del arma apta para el disparo. Les pido la que la ley previó exactamente para este caso."
+ },
+ {
+  "id": "s02",
+  "titulo": "El vecino que se defendió con un hierro",
+  "parte": "General",
+  "delito": "Lesiones graves y legítima defensa",
+  "rol": "defensor",
+  "pieza": "alegato_clausura",
+  "minutos": 8,
+  "hechos": "El domingo 6 de julio, a las 19, Ramón V. (58 años) discutió con su vecino Leandro P. (31 años) por la música alta. Leandro cruzó la calle y entró al jardín delantero de Ramón con un cuchillo de cocina en la mano. Ramón tomó un hierro que tenía apoyado contra la pared y lo golpeó en el brazo. El cuchillo cayó. Un instante después, Ramón le dio un segundo golpe, en la cabeza.\nLeandro sufrió fractura de brazo y traumatismo de cráneo, con más de un mes de incapacidad laboral. Ramón está acusado por lesiones graves.",
+  "prueba": [
+   "Declaración de Ramón V.: «No vi que se le cayera el cuchillo. Fue todo junto. Tenía miedo de que me matara».",
+   "Testimonio de Nélida S., vecina: vio a Leandro entrar con el cuchillo. «Los dos golpes fueron seguidos, pum, pum».",
+   "Testimonio de Leandro P.: admite que llevaba el cuchillo «para asustarlo». Dice que ya estaba desarmado cuando recibió el segundo golpe.",
+   "Informe médico: fractura de cúbito y traumatismo craneal; inutilidad laboral de 45 días.",
+   "Secuestro del cuchillo en el jardín, a un metro de donde cayó Leandro."
+  ],
+  "pregunta": "El segundo golpe, dado cuando el cuchillo ya había caído, ¿queda cubierto por la legítima defensa, es un exceso o es una agresión nueva?",
+  "clase": "## El problema\nNadie discute el primer golpe. El caso se define en el segundo. Hay que precisar cuándo terminó la agresión y desde qué momento debe juzgarse la reacción.\n\n## Los requisitos\n[[cp:34]], inciso 6, exige tres circunstancias:\n- **Agresión ilegítima.** Es el presupuesto de todo. Ingresar a un jardín ajeno con un cuchillo, en medio de una discusión, la configura con claridad.\n- **Necesidad racional del medio empleado** para impedirla o repelerla. La ley no exige igualdad de armas. Exige racionalidad, valorada en la situación concreta: edad, fuerza, tiempo de reacción y alternativas disponibles.\n- **Falta de provocación suficiente** por parte de quien se defiende. Una discusión por ruidos no equivale, por sí sola, a provocación suficiente.\n\nEs una causa de justificación: si concurren todos los requisitos, la conducta es lícita. No se trata de un perdón ni de una atenuante. El mismo inciso contiene supuestos en los que se entiende que esas circunstancias concurren: el rechazo nocturno de escalamiento o fractura, y el extraño encontrado dentro del hogar siempre que haya resistencia. Antes de invocarlos hay que revisar si los hechos encajan. Un jardín abierto, a las 19, obliga a argumentar con cuidado.\n\n## Actualidad de la agresión\nLa defensa es legítima mientras la agresión sea inminente o esté en curso. Si cesó, lo que sigue ya no repele nada. Pero el cese no se mide con la precisión de quien mira un video en cámara lenta. Dos golpes inmediatos pueden formar una sola reacción defensiva si quien se defiende no tuvo una oportunidad real de advertir el cambio.\n\nSi Ramón creyó por error que Leandro seguía armado, aparece otra vía: el error sobre un presupuesto de la justificación. El inciso 1 del mismo artículo contempla el error de hecho no imputable. Su ubicación sistemática y sus efectos se discuten en la dogmática. En la audiencia alcanza con explicar la consecuencia que se pide.\n\n## El exceso\n[[cp:35]] regula a quien excede los límites impuestos por la necesidad y remite a la pena del delito culposo. Para que haya exceso, antes debe haber existido una situación legítima de defensa. En lesiones graves, la diferencia es enorme: de uno a seis años ([[cp:90]]) se pasa a la escala del [[cp:94]], de un mes a tres años o multa, más inhabilitación.\n\nPor eso la defensa suele trabajar en dos niveles: principal, la absolución por justificación; subsidiario, el exceso. El riesgo es que el planteo subsidiario suene a confesión. Se evita con una transición clara: «Si el tribunal no compartiera lo anterior…».\n\n## La prueba y la duda\nLas circunstancias que sostienen la justificación son cuestiones de hecho. En Córdoba, la duda sobre esas cuestiones se resuelve a favor del imputado ([[cppcba:406]]). La Corte aclaró que la duda debe surgir racional y objetivamente de la prueba ([[f:martinez]]). La frase de la vecina, «pum, pum», es la pieza central: habla de simultaneidad y no proviene de una parte.",
+  "fuentes": [
+   "cp:34",
+   "cp:35",
+   "cp:90",
+   "cp:94",
+   "cppcba:406",
+   "f:martinez"
+  ],
+  "fiscal": [
+   "Separa los dos golpes: el primero puede ser defensa; el segundo no.",
+   "Demuestra que la agresión había cesado: cuchillo en el suelo y agresor con el brazo fracturado.",
+   "Subraya la zona del segundo golpe (la cabeza) y las alternativas que tenía el acusado.",
+   "Anticipa el planteo de exceso y explica por qué lo rechaza, o lo admite como alternativa.",
+   "Pide una calificación precisa: lesiones graves, art. 90 CP."
+  ],
+  "defensa": [
+   "Empieza por la agresión: un hombre armado entró al jardín.",
+   "Recorre los tres requisitos del art. 34 inc. 6 CP con una prueba para cada uno.",
+   "Trata los dos golpes como una única reacción, con el testimonio de Nélida S.",
+   "Aclara que la ley exige racionalidad y no igualdad de medios.",
+   "Plantea el exceso (art. 35) como subsidiario, sin debilitar el pedido de absolución."
+  ],
+  "errores": [
+   "Hablar de «proporcionalidad exacta»: la ley habla de necesidad racional.",
+   "Ocultar el segundo golpe. El tribunal lo va a preguntar.",
+   "Presentar la justificación como si fuera una atenuante."
+  ],
+  "tribunal": [
+   "Si el cuchillo ya estaba en el suelo, ¿qué estaba repeliendo su defendido?",
+   "¿Está reconociendo un exceso, doctor/a?"
+  ],
+  "guion": "Señores jueces: el domingo a las siete de la tarde, Ramón estaba en su casa y el cuchillo vino de enfrente. Les pido que juzguen esos segundos desde el jardín de Ramón y no desde esta sala. Voy a demostrar que hubo agresión, que la respuesta fue racional y que no hubo provocación. Y voy a hablar del segundo golpe, porque la defensa no lo esconde."
+ },
+ {
+  "id": "s03",
+  "titulo": "Amenazas y lesiones en contexto de violencia de género",
+  "parte": "Especial",
+  "delito": "Lesiones leves calificadas y amenazas",
+  "rol": "fiscal",
+  "pieza": "prision_preventiva",
+  "minutos": 7,
+  "hechos": "Carla M. (29 años) terminó hace cuatro meses una relación de seis años con Nicolás B. (33 años). El 2 de septiembre él la esperó a la salida del trabajo, la tomó del cuello contra una pared y le dijo, con una navaja abierta en la mano: «Si me denunciás, te mato». Ella sufrió excoriaciones y hematomas con ocho días de curación. Carla hizo la denuncia esa noche.\nExiste una denuncia anterior, de mayo, por empujones e insultos. Nicolás tiene trabajo registrado, domicilio en la casa de su madre y no registra condenas. Desde la detención, su hermano llamó dos veces a Carla para pedirle que «levante la denuncia».",
+  "prueba": [
+   "Denuncia y declaración de Carla M.",
+   "Certificado médico: lesiones leves, ocho días.",
+   "Audio de una compañera de trabajo que escuchó los gritos y la amenaza.",
+   "Denuncia previa de mayo.",
+   "Capturas de las dos llamadas y un mensaje del hermano: «Pensá en lo que estás haciendo».",
+   "Recibos de sueldo y constancia de domicilio de Nicolás B. (aportados por la defensa).",
+   "Declaración de Nicolás B. ya recibida: niega el hecho."
+  ],
+  "pregunta": "Con un pronóstico de pena que podría admitir ejecución condicional y con arraigo acreditado, ¿qué peligro procesal concreto justifica la prisión preventiva?",
+  "clase": "## El problema\nLa gravedad moral del hecho no alcanza para encarcelar antes del juicio. La pregunta de esta audiencia no es si Nicolás es culpable. Es si, en libertad, pondrá en riesgo el proceso.\n\n## Primer escalón: probabilidad del hecho\n[[cppcba:281]] exige elementos de convicción suficientes para sostener como probable la participación punible, y que se haya recibido declaración al imputado, bajo pena de nulidad.\n\nEncuadre provisorio:\n- **Lesiones leves calificadas.** [[cp:89]] prevé un mes a un año. Si concurre alguna circunstancia del [[cp:80]], el [[cp:92]] eleva la pena a seis meses a dos años. Aquí pueden invocarse el inciso 1, porque alcanza a la persona con quien se ha mantenido una relación de pareja, y el inciso 11, violencia de género.\n- **Amenazas con arma.** [[cp:149 bis]] prevé uno a tres años cuando se emplearen armas. Conviene evaluar si la frase buscaba amedrentar o impedir la denuncia. En el segundo caso podría discutirse la amenaza coactiva, con dos a cuatro años; y si se emplearon armas, tres a seis ([[cp:149 ter]]).\n\nLas lesiones leves dependen de instancia privada ([[cp:72]]). La denuncia de Carla satisface ese requisito y conviene decirlo.\n\n## Segundo escalón: peligro procesal concreto\nEl artículo 281 pide «vehementes indicios» que se acrediten «en el caso concreto». No hay presunción automática por el tipo de delito.\n\n**Peligro de fuga** ([[cppcba:281 bis]]). El primer indicio es el pronóstico punitivo: si no aparece procedente, prima facie, la condena condicional. Sin condenas previas, la condicionalidad es posible cuando la pena no exceda de tres años ([[cp:26]]). A eso se suman trabajo y domicilio. Este camino es débil, y un fiscal creíble lo reconoce.\n\n**Peligro de entorpecimiento** ([[cppcba:281 ter]]). Este es el centro del caso. El inciso 3 prevé la influencia sobre la víctima en hechos vinculados con violencia de género y permite inferirla de la escalada de violencia y del temor que la libertad del imputado pueda infundir. Aquí hay datos: la denuncia de mayo, la amenaza dirigida justamente a que no denunciara y las llamadas del hermano. El inciso 4 contempla además la inducción a otros. Falta probar que el hermano actuó por indicación de Nicolás, y la defensa lo va a marcar.\n\n## Proporcionalidad y alternativas\nLa defensa ofrecerá medidas menos gravosas: prohibición de contacto, exclusión de zona y control electrónico. Quien pide la preventiva debe explicar por qué no alcanzan. Es la parte del alegato que más se olvida.\n\n## El marco convencional\nLa Corte examinó los deberes del Estado frente a la violencia contra la mujer en [[f:gongora]], al interpretar el artículo 7 de la Convención de Belém do Pará. Es un precedente sobre suspensión del juicio a prueba, no sobre prisión preventiva. Puede citarse por el deber de investigar y sancionar, pero sin atribuirle lo que no dijo.",
+  "fuentes": [
+   "cppcba:281",
+   "cppcba:281 bis",
+   "cppcba:281 ter",
+   "cp:26",
+   "cp:72",
+   "cp:80",
+   "cp:89",
+   "cp:92",
+   "cp:149 bis",
+   "cp:149 ter",
+   "f:gongora"
+  ],
+  "fiscal": [
+   "Distingue probabilidad del hecho y peligro procesal.",
+   "Encuadra: lesiones leves calificadas (arts. 89, 92 y 80 incs. 1 y 11 CP) y amenazas con arma (art. 149 bis CP).",
+   "Apoya el peligro en el art. 281 ter inc. 3 CPP con hechos: denuncia previa, contenido de la amenaza y llamadas.",
+   "Reconoce el arraigo y no exagera el peligro de fuga.",
+   "Explica por qué una medida menos gravosa no alcanza."
+  ],
+  "defensa": [
+   "Recuerda que la libertad es la regla y que el peligro debe acreditarse en el caso concreto.",
+   "Muestra arraigo: trabajo registrado, domicilio y falta de condenas.",
+   "Señala que la condena condicional es posible (art. 26 CP) y que eso neutraliza el art. 281 bis inc. 1.",
+   "Cuestiona que las llamadas del hermano sean atribuibles al imputado.",
+   "Ofrece medidas concretas y controlables en lugar de la prisión."
+  ],
+  "errores": [
+   "Fundar el pedido en la gravedad del hecho o en la alarma social.",
+   "Citar «Góngora» como si tratara sobre prisión preventiva.",
+   "No explicar por qué no alcanzan las medidas alternativas."
+  ],
+  "tribunal": [
+   "¿Qué prueba tiene de que el imputado envió a su hermano?",
+   "¿Por qué no alcanza con una prohibición de contacto y un dispositivo electrónico?"
+  ],
+  "guion": "Señor juez: esta audiencia no decide si Nicolás B. es culpable. Decide si Carla podrá declarar sin miedo. La amenaza no fue «te mato» a secas. Fue «si me denunciás, te mato». El objeto de la amenaza es este proceso. Sobre ese dato voy a fundar el peligro de entorpecimiento."
+ },
+ {
+  "id": "s04",
+  "titulo": "Sorprendido en el patio con una barreta",
+  "parte": "General",
+  "delito": "Robo y tentativa",
+  "rol": "defensor",
+  "pieza": "alegato_clausura",
+  "minutos": 7,
+  "hechos": "A las 3.15 de la madrugada del 9 de mayo, una alarma sonó en una vivienda de barrio General Paz. Los dueños estaban de viaje. La policía encontró a Franco D. (22 años) en el patio trasero, junto a la puerta de la cocina, con una barreta en la mochila. El tapial mide 2,10 metros. La puerta tenía una marca reciente junto a la cerradura, pero estaba cerrada. No faltaba nada.\nFranco dijo que saltó el tapial porque lo perseguían dos personas que querían golpearlo. Está acusado de robo calificado en grado de tentativa.",
+  "prueba": [
+   "Testimonio del oficial Paz: lo encontró agachado, a un metro de la puerta. La barreta estaba dentro de la mochila cerrada.",
+   "Informe técnico: marca reciente de palanca, «compatible con una herramienta como la secuestrada». No individualiza la barreta.",
+   "Registro de la alarma: se activó a las 3.09 por el sensor del patio.",
+   "Dueño de casa: no recuerda si la marca de la puerta ya existía.",
+   "No hay cámaras ni registros que confirmen o descarten la persecución que relató Franco."
+  ],
+  "pregunta": "¿Hubo comienzo de ejecución de un robo, o solo un acto preparatorio que no alcanza el umbral de la tentativa?",
+  "clase": "## El problema\nFranco estaba donde no debía, con una herramienta sospechosa. Eso genera una intuición fuerte. La tentativa, en cambio, exige más que una intuición: requiere un fin determinado y un comienzo de ejecución.\n\n## Los elementos\n[[cp:42]] contiene tres exigencias:\n- **El fin de cometer un delito determinado.** No alcanza la voluntad genérica de «hacer algo malo». La acusación debe probar que el propósito era robar.\n- **El comienzo de ejecución.** Es la frontera con los actos preparatorios, que en principio no se castigan salvo que la ley los tipifique de modo autónomo.\n- **La falta de consumación por circunstancias ajenas a la voluntad.** Aquí serían la alarma y la policía.\n\n## ¿Dónde empieza la ejecución?\nLa dogmática ofrece varios criterios. El formal mira si se inició la acción descripta por el verbo típico. Otros atienden al peligro para el bien jurídico o al plan concreto del autor y a la inmediatez con la acción típica. No son etiquetas para recitar: cada uno conduce a una respuesta distinta en este caso.\n\nSi la marca de la puerta fue hecha esa noche por Franco, se había iniciado la fuerza en las cosas. Con cualquiera de esos criterios, el argumento acusatorio es sólido. Si la marca era anterior o su origen es incierto, solo queda un hombre en un patio con una barreta guardada. El caso se decide, entonces, en la prueba de la marca.\n\n## El encuadre\nEl robo se agrava si se perpetra con perforación o fractura de puerta de un lugar habitado o sus dependencias inmediatas, o si concurre alguna circunstancia del artículo 163 ([[cp:167]], incisos 3 y 4). El escalamiento está previsto en [[cp:163]], inciso 4. Debe discutirse si el tapial fue superado como medio para el robo y si basta el escalamiento cuando no se probó la fuerza ni la violencia propias del [[cp:164]].\n\n## La pena de la tentativa\n[[cp:44]] dispone que la pena se disminuirá de un tercio a la mitad. El modo de calcular la escala ha recibido interpretaciones distintas. Una reduce el mínimo a la mitad y el máximo en un tercio: con una escala de tres a diez años, resultaría de un año y seis meses a seis años y ocho meses. Otra invierte la operación y reduce el mínimo en un tercio y el máximo a la mitad: de dos a cinco años. Antes de alegar, verificá qué criterio sigue el tribunal ante el que litigás.\n\n## Prueba y duda\nLa versión de la persecución no debe probarla el imputado. Pero tampoco basta con enunciarla: la duda debe surgir racional y objetivamente de las constancias ([[f:martinez]]) y recae sobre cuestiones de hecho ([[cppcba:406]]). La defensa necesita anclarla en datos: mochila cerrada, informe que no individualiza la herramienta y dueño que no recuerda.\n\n## Figura residual\nAun sin tentativa de robo, el tribunal puede mirar la violación de domicilio ([[cp:150]]). Una defensa completa lo anticipa. Hay que controlar si ese hecho estuvo descripto en la acusación y qué impide la calificación distinta que autoriza el [[cppcba:410]].",
+  "fuentes": [
+   "cp:42",
+   "cp:44",
+   "cp:150",
+   "cp:163",
+   "cp:164",
+   "cp:167",
+   "cppcba:406",
+   "cppcba:410",
+   "f:martinez"
+  ],
+  "fiscal": [
+   "Reconstruye la secuencia: tapial, patio, puerta y barreta.",
+   "Prueba el fin de robar por indicios concurrentes: hora, herramienta, lugar y casa vacía.",
+   "Ubica el comienzo de ejecución en la palanca sobre la puerta.",
+   "Descarta la versión de la persecución por falta de todo dato que la apoye.",
+   "Pide una calificación completa: arts. 167 y 42 CP."
+  ],
+  "defensa": [
+   "Distingue con claridad acto preparatorio y comienzo de ejecución.",
+   "Ataca la marca: el informe no individualiza la barreta y el dueño no la puede fechar.",
+   "Usa el dato de la mochila cerrada.",
+   "Sostiene que no se probó el fin de cometer un delito determinado (art. 42 CP).",
+   "Anticipa la violación de domicilio como figura residual y fija su posición."
+  ],
+  "errores": [
+   "Recitar teorías sobre la tentativa sin aplicarlas a la puerta y la mochila.",
+   "Afirmar una sola forma de calcular la escala del art. 44 como si no hubiera discusión.",
+   "Olvidar la figura residual."
+  ],
+  "tribunal": [
+   "Entonces, ¿qué hacía su defendido con una barreta a las tres de la mañana?",
+   "Si no es tentativa de robo, ¿es violación de domicilio?"
+  ],
+  "guion": "Señores jueces: la barreta estaba dentro de una mochila y la mochila estaba cerrada. En ese detalle cabe toda la diferencia entre preparar y ejecutar. La acusación pide que castiguemos una sospecha. La ley exige un comienzo de ejecución. Voy a demostrar que ese comienzo no se probó."
+ },
+ {
+  "id": "s05",
+  "titulo": "El cruce en rojo",
+  "parte": "Especial",
+  "delito": "Homicidio culposo por conducción",
+  "rol": "fiscal",
+  "pieza": "alegato_apertura",
+  "minutos": 6,
+  "hechos": "El sábado 21 de junio, a las 5.50, Gonzalo T. (27 años) conducía su auto por una avenida de Córdoba. Cruzó una intersección con el semáforo en rojo y embistió la moto de Emilio A. (45 años), que iba a trabajar. Emilio murió en el lugar.\nEl dosaje de Gonzalo dio 1,21 gramos de alcohol por litro de sangre. La pericia estimó una velocidad de 88 km/h en un tramo con máxima de 60. Gonzalo se quedó en el lugar y llamó al 911. La familia de Emilio reclama que se lo juzgue por homicidio con dolo eventual.",
+  "prueba": [
+   "Pericia accidentológica: 88 km/h, con margen de error de más o menos 6 km/h.",
+   "Dosaje de alcohol en sangre: 1,21 g/l, muestra tomada a las 6.55.",
+   "Cámara municipal: el semáforo llevaba cuatro segundos en rojo.",
+   "Audio de la llamada de Gonzalo al 911, a los 40 segundos del choque.",
+   "Testimonio de un amigo: le ofreció llevarlo y Gonzalo respondió: «Estoy bien, son diez cuadras»."
+  ],
+  "pregunta": "¿El hecho debe encuadrarse como homicidio culposo agravado por la conducción o como homicidio simple con dolo eventual?",
+  "clase": "## El problema\nAlcohol, velocidad y semáforo en rojo muestran una conducta gravísima. Pero gravedad y dolo no son sinónimos. La escala penal cambia de modo drástico según el encuadre, y quien acusa debe elegir uno que pueda sostener hasta el final.\n\n## La figura culposa vigente\n[[cp:84 bis]] reprime con dos a cinco años de prisión, más inhabilitación, a quien por conducción imprudente, negligente o antirreglamentaria de un vehículo con motor causare la muerte de otro. La escala sube a tres a seis años si concurre alguna circunstancia agravante. En este caso pueden discutirse tres:\n- **Alcoholemia** igual o superior a un gramo por litro, para conductores que no son del transporte público. Resultado: 1,21.\n- **Exceso de velocidad** de más de treinta kilómetros por encima de la máxima. La máxima era 60 y la estimación es de 88: el exceso es de 28. Con el margen de error iría de 22 a 34. Afirmar esta agravante sería un error.\n- **Violación de la señalización del semáforo.** La cámara la acredita.\n\nBasta una de las circunstancias para pasar a la escala mayor. Invocar una que no se sostiene le regala a la defensa su mejor argumento.\n\n## Estructura del delito imprudente\nLa acusación debe probar una infracción al deber de cuidado, el resultado y el vínculo entre ambos. No alcanza con que haya infracción y muerte: la muerte debe ser la realización del riesgo creado por esa infracción. Aquí la conexión es directa: el rojo existe para evitar exactamente este choque.\n\n## ¿Dolo eventual?\nEl homicidio simple tiene una pena de ocho a veinticinco años ([[cp:79]]). La distinción entre dolo eventual y culpa con representación es una de las más debatidas de la dogmática. Suele atenderse a si el autor se representó el resultado como posible y qué actitud tomó frente a él: si lo aceptó o se conformó, o si confió en evitarlo. Otras posiciones ponen el acento en la calidad del riesgo conocido.\n\nLos datos del caso apuntan en direcciones opuestas. A favor del dolo: la advertencia del amigo y la suma de infracciones. En contra: la respuesta «estoy bien, son diez cuadras», que sugiere confianza, y la llamada inmediata al 911. Esta última conducta es posterior al hecho: ilustra, pero no prueba por sí sola lo que pensaba antes.\n\nEl legislador previó en el artículo 84 bis la conducción con alcohol, con exceso de velocidad y en rojo. Es un argumento de peso para reservar el dolo eventual a supuestos con prueba específica del elemento subjetivo. La Corte sostuvo que la duda sobre los elementos subjetivos también beneficia al imputado ([[f:vega]]), aunque lo hizo en un caso de estupefacientes.\n\n## Qué es una apertura\nEl alegato de apertura no valora prueba que todavía no se produjo. Es una promesa: qué pasó, con qué se va a probar y qué se va a pedir. En Córdoba el debate se abre con la lectura de la acusación. Verificá la práctica del tribunal sobre la presentación inicial de las partes. Toda promesa que no se cumpla volverá en el alegato de cierre de la contraria.",
+  "fuentes": [
+   "cp:84 bis",
+   "cp:84",
+   "cp:79",
+   "cppcba:355",
+   "cppcba:193",
+   "f:vega"
+  ],
+  "fiscal": [
+   "Humaniza a la víctima sin golpes bajos: Emilio iba a trabajar.",
+   "Relata el hecho en orden cronológico, sin adjetivos.",
+   "Anuncia las pruebas: cámara, dosaje, pericia y testigo.",
+   "Encuadra en el art. 84 bis CP por alcoholemia y semáforo, y no por la velocidad.",
+   "Explica por qué no acusa por dolo eventual, con respeto por la familia."
+  ],
+  "defensa": [
+   "Expresa pesar sin admitir una calificación.",
+   "Cuestiona la agravante de velocidad: 28 km/h no supera los 30.",
+   "Controla el dosaje: hora de la muestra y cadena de custodia.",
+   "Descarta el dolo eventual con la llamada al 911 y la frase «estoy bien».",
+   "Promete solo lo que la prueba podrá mostrar."
+  ],
+  "errores": [
+   "Invocar el exceso de velocidad de más de 30 km/h con una pericia que marca 28.",
+   "Argumentar como si fuera el cierre: en la apertura no se valora prueba.",
+   "Confundir la gravedad del hecho con el dolo."
+  ],
+  "tribunal": [
+   "¿Mantiene la fiscalía la agravante de velocidad?",
+   "¿Por qué no acusa por homicidio simple, como pide la familia?"
+  ],
+  "guion": "Emilio A. salió de su casa a las cinco y media para ir a trabajar. A las seis menos diez estaba muerto. Esta fiscalía va a probar tres cosas: que el semáforo estaba en rojo desde hacía cuatro segundos, que el acusado tenía 1,21 gramos de alcohol en sangre y que por eso Emilio murió."
+ },
+ {
+  "id": "s06",
+  "titulo": "El que manejaba el auto",
+  "parte": "General",
+  "delito": "Robo y participación criminal",
+  "rol": "defensor",
+  "pieza": "alegato_clausura",
+  "minutos": 8,
+  "hechos": "El 18 de octubre, a las 13, dos hombres entraron a una farmacia de Villa María. Uno mostró una cuchilla y se llevaron la recaudación. Subieron a un auto que los esperaba a media cuadra, con el motor en marcha, conducido por Matías O. (24 años). Fueron detenidos a los quince minutos.\nMatías reconoció que sabía que iban a «sacar plata de la farmacia». Dijo que le habían hablado de «manotear la caja y salir», que nadie mencionó una cuchilla y que le prometieron una parte menor.",
+  "prueba": [
+   "Testimonio de la farmacéutica: solo vio a dos personas. La cuchilla estaba en la mochila de uno y la sacó dentro del local.",
+   "Mensajes de esa mañana entre Matías y uno de los autores: «Vos esperá con el auto y listo» y «¿Seguro que es rápido?».",
+   "Cámara de la calle: el auto estuvo detenido seis minutos.",
+   "Cuchilla secuestrada en la mochila del coimputado Ríos.",
+   "Declaración del coimputado Ríos: «El Mati no sabía que yo llevaba la cuchilla»."
+  ],
+  "pregunta": "¿Matías es coautor, partícipe necesario o partícipe secundario? ¿Y responde por el arma que dice no haber conocido?",
+  "clase": "## El problema\nHay dos discusiones separadas. Una es el grado de la intervención: cuánto importó su aporte. Otra es el alcance de su responsabilidad: si se extiende a la cuchilla.\n\n## Las categorías legales\n[[cp:45]] iguala en la pena a quienes toman parte en la ejecución del hecho, a quienes prestan un auxilio o cooperación sin los cuales no habría podido cometerse, y a quienes determinan directamente a otro. [[cp:46]] prevé una pena reducida de un tercio a la mitad para quienes cooperan de cualquier otro modo, o prestan ayuda posterior cumpliendo promesas anteriores.\n\nEn la práctica las posiciones son:\n- **Coautoría.** Suele apoyarse en un plan común y un aporte esencial en la ejecución. Quien espera afuera no realiza el verbo típico, pero la acusación puede sostener que su función era parte del reparto de tareas.\n- **Participación necesaria.** El aporte era imprescindible para que el hecho se cometiera como se cometió.\n- **Participación secundaria.** La cooperación facilitó el hecho, pero este podía cometerse igual.\n\nLa expresión «sin los cuales no habría podido cometerse» admite lecturas distintas. Una abstracta pregunta si algún robo era posible sin chofer. Otra concreta pregunta si este robo, según su plan, dependía del auto. La primera favorece a la defensa; la segunda, a la acusación. Hay que decir cuál se adopta y por qué.\n\n## El límite del artículo 47\n[[cp:47]] es la norma decisiva en la segunda discusión: si resulta que el acusado de complicidad no quiso cooperar sino en un hecho menos grave que el cometido por el autor, la pena se le aplica solo en razón del hecho que prometió ejecutar. Es la regla del exceso del autor.\n\nEl hecho cometido por los autores puede calificarse como robo con armas, de cinco a quince años ([[cp:166]], inciso 2). Lo prometido, según Matías, era un apoderamiento rápido: hurto, de un mes a dos años ([[cp:162]]), o robo simple, de un mes a seis años ([[cp:164]]), si se representó alguna violencia. La defensa debe elegir. Si afirma que solo aceptó un hurto, tiene que explicar cómo se «manotea» una caja a la vista de la farmacéutica sin ninguna violencia prevista.\n\n## La prueba del conocimiento\nEl conocimiento es un hecho interno que se prueba con datos externos. Hay dos a favor: el mensaje «¿seguro que es rápido?» y la declaración de Ríos. Esta última debe tratarse con cuidado, porque viene de un coimputado y la fiscalía dirá que lo protege. Su fuerza está en la coincidencia con la farmacéutica, que ubicó la cuchilla oculta hasta el interior del local.\n\nLa duda sobre elementos subjetivos beneficia al imputado: la Corte lo afirmó en [[f:vega]]. En Córdoba, la regla sobre cuestiones de hecho está en [[cppcba:406]].\n\n## Cómo pedir\nEl orden recomendado va de lo principal a lo subsidiario: participación secundaria en el hecho menos grave; en su defecto, participación necesaria limitada por el artículo 47. Cada pedido necesita su pena estimada.",
+  "fuentes": [
+   "cp:45",
+   "cp:46",
+   "cp:47",
+   "cp:162",
+   "cp:164",
+   "cp:166",
+   "cppcba:406",
+   "f:vega"
+  ],
+  "fiscal": [
+   "Presenta el plan común con los mensajes de la mañana.",
+   "Muestra la esencialidad del auto: motor en marcha y fuga coordinada.",
+   "Encuadra en el art. 45 CP y explica qué criterio usa.",
+   "Sostiene que quien acepta un robo en un comercio atendido acepta la violencia previsible.",
+   "Cuestiona el valor de la declaración del coimputado Ríos."
+  ],
+  "defensa": [
+   "Separa las dos cuestiones: grado de participación y alcance del dolo.",
+   "Argumenta participación secundaria (art. 46 CP): el hecho podía cometerse igual.",
+   "Aplica el art. 47 CP a la cuchilla.",
+   "Prueba el desconocimiento con tres datos: mensaje, Ríos y farmacéutica.",
+   "Formula pedidos escalonados con sus penas."
+  ],
+  "errores": [
+   "Negar toda participación cuando Matías la reconoció.",
+   "No mencionar el art. 47, que es la norma central.",
+   "Pedir «la pena que corresponda» sin precisarla."
+  ],
+  "tribunal": [
+   "Si no había auto, ¿había robo?",
+   "¿Qué imaginaba su defendido que pasaría con la farmacéutica?"
+  ],
+  "guion": "Matías se equivocó y lo reconoció. Esta defensa no viene a pedir que no se lo juzgue. Viene a pedir que se lo juzgue por lo que hizo y por lo que quiso, y no por una cuchilla que estaba en la mochila de otro. El Código tiene un artículo escrito para esta situación: el 47."
+ },
+ {
+  "id": "s07",
+  "titulo": "Once gramos y una balanza",
+  "parte": "Especial",
+  "delito": "Tenencia de estupefacientes",
+  "rol": "fiscal",
+  "pieza": "alegato_clausura",
+  "minutos": 8,
+  "hechos": "El 30 de agosto, en un control vehicular de la ciudad de Córdoba, Tomás G. (25 años) entregó voluntariamente una riñonera al ser consultado por el personal. Contenía 11 gramos de cocaína en un solo envoltorio, una balanza digital pequeña y 42.000 pesos en billetes de distinta denominación.\nTomás declaró que consume desde los 19 años, que compró «para el mes» y que usa la balanza para que no lo estafen. El teléfono no fue peritado porque se bloqueó.",
+  "prueba": [
+   "Acta de secuestro y testigo civil del procedimiento.",
+   "Pericia química: 11 gramos, con pureza del 38 %.",
+   "Informe médico: signos compatibles con consumo habitual.",
+   "Balanza digital con restos de cocaína.",
+   "No hay clientes, mensajes, vigilancias previas ni fraccionamiento."
+  ],
+  "pregunta": "¿La prueba alcanza para afirmar el fin de comercialización, o la conducta es tenencia simple o tenencia para consumo personal?",
+  "clase": "## El problema\nLa misma sustancia puede llevar a tres escalas muy distintas. La diferencia no está en el objeto, sino en la finalidad y en lo que se logre probar sobre ella.\n\n## Las tres figuras\n- **Tenencia con fines de comercialización** ([[23737:5]], inciso c): cuatro a quince años de prisión y multa en unidades fijas. Exige una finalidad específica que debe probarse.\n- **Tenencia simple** ([[23737:14]], primer párrafo): uno a seis años y multa.\n- **Tenencia para uso personal** (mismo artículo, segundo párrafo): un mes a dos años cuando, por la escasa cantidad y demás circunstancias, surgiere inequívocamente ese destino.\n\n## La trampa del «inequívocamente»\nDurante años algunos tribunales razonaron así: si el consumo no es inequívoco, corresponde la tenencia simple. La Corte rechazó ese camino en [[f:vega]]. Sostuvo que el in dubio pro reo alcanza también a los elementos subjetivos del tipo, y que la duda sobre el destino de la droga no puede resolverse a favor de la figura más grave.\n\nLa consecuencia para quien acusa es directa. No basta con decir «no probó que fuera para consumo». El imputado no carga con esa prueba.\n\n## Después de Arriola\nEn [[f:arriola]] la Corte declaró la inconstitucionalidad del artículo 14, segundo párrafo, para la tenencia destinada al consumo personal en las condiciones examinadas, por afectar el ámbito protegido por [[cn:19]]. No es una habilitación general: el razonamiento se vincula con conductas que no traigan aparejado un peligro concreto o un daño a derechos o bienes de terceros. El precedente se usa bien cuando se comparan los hechos, no cuando se invoca solo el nombre.\n\n## Los indicios\nPara inferir comercio suelen considerarse la cantidad, el fraccionamiento, los elementos de corte y pesaje, el dinero, las comunicaciones y las vigilancias. Deben valorarse en conjunto ([[f:martinez]]).\n\nEn este caso hay balanza con restos y dinero en billetes variados. Pero falta el fraccionamiento, no hay comunicaciones y nadie vio una venta. Los 11 gramos admiten las dos lecturas. El consumo habitual está respaldado por un informe médico.\n\n## La decisión del fiscal\nEl Ministerio Público no está obligado a sostener la hipótesis más grave. Debe pedir lo que la prueba soporta. Si con esos indicios afirma el inciso c, corre el riesgo de perder credibilidad en todo el alegato. Si opta por la tenencia simple, debe afrontar «Vega Giménez». Y si reconoce la duda, la consecuencia puede ser liberatoria. En un debate sin acusación sostenida, conviene recordar [[f:mostaccio]].\n\n## Competencia y norma local\nLa intervención de la justicia provincial en estos delitos depende del régimen de desfederalización y de la adhesión de cada provincia. El propio código cordobés alude a la Ley 10.067 en [[cppcba:281 ter]]. Antes de actuar en un caso real, verificá el alcance vigente de esa competencia.",
+  "fuentes": [
+   "23737:5",
+   "23737:14",
+   "cn:19",
+   "cppcba:193",
+   "cppcba:281 ter",
+   "f:vega",
+   "f:arriola",
+   "f:martinez",
+   "f:mostaccio"
+  ],
+  "fiscal": [
+   "Elige una calificación y la sostiene con prueba, sin sobreacusar.",
+   "Valora los indicios en conjunto: balanza con restos, dinero y cantidad.",
+   "Reconoce lo que falta: fraccionamiento, comunicaciones y ventas.",
+   "Trata «Vega Giménez» antes de que lo haga la defensa.",
+   "Formula un pedido concreto y coherente con la prueba."
+  ],
+  "defensa": [
+   "Marca la ausencia de todo acto de comercio.",
+   "Prueba el consumo con el informe médico y el envoltorio único.",
+   "Explica «Vega Giménez»: la duda sobre el destino favorece al imputado.",
+   "Construye el camino hacia «Arriola» comparando los hechos.",
+   "Ofrece una explicación razonable para la balanza."
+  ],
+  "errores": [
+   "Exigirle al imputado que pruebe el consumo.",
+   "Citar «Arriola» como despenalización general.",
+   "Omitir la falta de fraccionamiento."
+  ],
+  "tribunal": [
+   "Si usted mismo admite que no hay ventas, ¿por qué no es consumo?",
+   "¿Cómo compatibiliza su pedido con el fallo «Vega Giménez»?"
+  ],
+  "guion": "Señores jueces: una acusación seria empieza por reconocer lo que no tiene. No tenemos compradores, mensajes ni envoltorios fraccionados. Tenemos una balanza con restos de cocaína, dinero y once gramos. La pregunta es qué permiten afirmar esos tres datos juntos, y qué no."
+ },
+ {
+  "id": "s08",
+  "titulo": "La puerta que abrió la madre",
+  "parte": "General",
+  "delito": "Garantías y exclusión de prueba",
+  "rol": "defensor",
+  "pieza": "planteo_nulidad",
+  "minutos": 7,
+  "hechos": "El 11 de abril, a las 23.30, cuatro policías detuvieron en la vereda de su casa a Brian L. (20 años), señalado por un llamado anónimo como autor de un robo ocurrido dos días antes. Golpearon la puerta. Abrió su madre, Rosa. Un agente le dijo: «Venimos por su hijo, tenemos que pasar». Rosa se corrió. En el dormitorio encontraron una notebook robada.\nNo había orden de allanamiento. El acta dice que «la moradora prestó consentimiento». Rosa firmó a la una de la mañana. En la notebook se hallaron luego archivos que llevaron a imputar a un segundo joven, Kevin.",
+  "prueba": [
+   "Acta de allanamiento con la frase «prestó consentimiento» y la firma de Rosa.",
+   "Declaración de Rosa: «Me dijeron que tenían que pasar. Nadie me avisó que podía decir que no».",
+   "Declaración del oficial a cargo: «No pedimos la orden porque era tarde y podía deshacerse de las cosas».",
+   "Constancia: el juzgado de control de turno estaba en funciones.",
+   "Notebook secuestrada y peritaje de archivos."
+  ],
+  "pregunta": "¿Fue válido el consentimiento de la madre? Si no lo fue, ¿hasta dónde llega la exclusión de la prueba?",
+  "clase": "## El problema\nEl Estado encontró el objeto robado. La tentación es decir: «¿Qué importa cómo?». El planteo de exclusión existe para responder esa pregunta sin parecer que se defiende el robo.\n\n## La regla\n[[cn:18]] declara inviolable el domicilio y remite a la ley para establecer en qué casos y con qué justificativos puede allanarse. En Córdoba, [[cppcba:203]] exige orden del juez para allanar un domicilio, por decreto fundado bajo pena de nulidad. [[cppcba:204]] limita además el horario: de sol a sol, salvo casos sumamente graves y urgentes, peligro para el orden público o consentimiento del interesado o su representante.\n\nAtención: esa mención al consentimiento aparece en la norma sobre el horario. Puede sostenerse que solo habilita a ejecutar de noche una orden existente, y no a prescindir de ella. Un argumento similar sobre el código entonces vigente aparece en el voto del juez Petracchi en [[f:fiorentino]].\n\n## Las excepciones\n[[cppcba:206]] enumera los supuestos de ingreso sin orden: amenaza a la vida o la propiedad por incendio u otra causa, extraños vistos al introducirse con indicios de ir a cometer un delito, persecución de un imputado de delito grave y voces de auxilio. Un robo de dos días antes, con el sospechoso ya detenido en la vereda, no encaja en ninguno. «Era tarde» no es una excepción legal, y menos con el juzgado de turno disponible.\n\n## El consentimiento\nEn [[f:fiorentino]] la Corte examinó un caso muy parecido: un joven detenido al llegar a su edificio, un ingreso sin orden y padres que no se opusieron. Resolvió que no hubo consentimiento válido. Señaló que carece de lógica derivar un consentimiento tácito de la falta de oposición cuando el ingreso ya se había consumado, y que esperar resistencia implicaba reclamar una postura no exigible.\n\nEl voto del juez Petracchi fue más lejos: requirió un consentimiento expreso, anterior al ingreso, sin fuerza ni intimidación y con conocimiento del derecho a negarse. Al citarlo hay que aclarar que se trata de un voto individual.\n\nEn nuestro caso hay una diferencia que la fiscalía va a marcar: Rosa abrió y se corrió antes del ingreso. La respuesta está en las palabras del agente: «tenemos que pasar» no es un pedido, es un anuncio.\n\n## El alcance de la exclusión\n[[cppcba:194]] contiene la regla local: carecen de toda eficacia los actos que vulneran garantías constitucionales, y la ineficacia se extiende a las pruebas que no hubieren podido obtenerse sin la violación y fueran su consecuencia necesaria. Eso alcanza a la notebook y también a los archivos.\n\n¿Puede Kevin aprovechar la nulidad de un allanamiento en casa ajena? En [[f:rayford]] la Corte reconoció legitimación al coimputado cuando su incriminación deriva de la inspección inválida.\n\n## Cómo se pide\nEl planteo debe indicar el acto, la garantía violada, el perjuicio y la extensión. También debe ser oportuno: [[cppcba:383]] trata las nulidades que se deducen al abrir el debate, bajo pena de caducidad.",
+  "fuentes": [
+   "cn:18",
+   "cppcba:194",
+   "cppcba:203",
+   "cppcba:204",
+   "cppcba:206",
+   "cppcba:383",
+   "f:fiorentino",
+   "f:rayford"
+  ],
+  "fiscal": [
+   "Sostiene que la madre abrió, permitió el paso y firmó el acta.",
+   "Diferencia el caso de «Fiorentino»: aquí la moradora actuó antes del ingreso.",
+   "Alega urgencia por riesgo de pérdida de la prueba, con datos.",
+   "Discute la extensión de la exclusión a los archivos y a Kevin.",
+   "Busca una fuente independiente que salve parte de la prueba."
+  ],
+  "defensa": [
+   "Identifica el acto viciado y la garantía: art. 18 CN y art. 203 CPP.",
+   "Descarta una por una las excepciones del art. 206 CPP.",
+   "Demuestra que no hubo consentimiento con la frase «tenemos que pasar».",
+   "Usa «Fiorentino» comparando hechos y distingue mayoría y voto.",
+   "Precisa la extensión con el art. 194 CPP y «Rayford», y formula el pedido."
+  ],
+  "errores": [
+   "Atribuir a la mayoría de «Fiorentino» los requisitos que surgen del voto del juez Petracchi.",
+   "Pedir «la nulidad de todo» sin precisar los actos.",
+   "No explicar por qué el planteo es oportuno."
+  ],
+  "tribunal": [
+   "La señora firmó el acta. ¿Por qué no deberíamos creerle al acta?",
+   "¿Pretende que el tribunal ignore que la notebook era robada?"
+  ],
+  "guion": "Señor juez: «Tenemos que pasar». Eso le dijeron a Rosa a las once y media de la noche, con su hijo ya detenido en la vereda. No le preguntaron. No le avisaron que podía negarse. Y a la una de la mañana le hicieron firmar que había consentido. Vengo a pedir la exclusión de lo que se obtuvo de ese modo."
+ },
+ {
+  "id": "s09",
+  "titulo": "El departamento que se alquiló cinco veces",
+  "parte": "Especial",
+  "delito": "Estafa",
+  "rol": "fiscal",
+  "pieza": "acusacion",
+  "minutos": 7,
+  "hechos": "Entre el 1 y el 15 de febrero, Verónica H. (41 años) publicó en internet el alquiler de un departamento en Nueva Córdoba. Lo mostró a cinco interesados con una llave que tenía por haber sido inquilina hasta enero. A cada uno le hizo firmar una reserva y le cobró 350.000 pesos por transferencia, a una cuenta a su nombre. Les dio como fecha de ingreso el 1 de marzo. Desde el 20 de febrero no contestó más.\nLa dueña declaró que nunca autorizó a Verónica a alquilar. Verónica dijo que pensaba «subalquilar a uno y devolver al resto», y que gastó el dinero por una urgencia familiar.",
+  "prueba": [
+   "Cinco reservas firmadas, con montos y fechas.",
+   "Comprobantes de las cinco transferencias.",
+   "Capturas del anuncio y de los mensajes.",
+   "Testimonio de la dueña: el contrato de Verónica terminó el 31 de enero y no tenía autorización.",
+   "Resúmenes de la cuenta: el dinero se gastó en 72 horas en consumos varios.",
+   "Testimonio de los cinco damnificados."
+  ],
+  "pregunta": "¿Qué diferencia esta estafa de un simple incumplimiento contractual?",
+  "clase": "## El problema\nEn todo caso patrimonial la defensa intentará el mismo movimiento: «Esto es civil». La acusación debe responder con una estructura, no con indignación.\n\n## La cadena de la estafa\n[[cp:172]] reprime con prisión de un mes a seis años a quien defraudare a otro con nombre supuesto, calidad simulada, falsos títulos, influencia mentida, abuso de confianza, aparentando bienes, o valiéndose de cualquier otro ardid o engaño. La interpretación usual ordena los elementos como una cadena:\n- **Ardid o engaño** desplegado por el autor.\n- **Error** en la víctima, provocado por ese engaño.\n- **Disposición patrimonial** realizada a causa del error.\n- **Perjuicio** patrimonial.\n\nEl orden importa. Cada eslabón debe ser causa del siguiente. Una acusación que enumera los elementos sin mostrar el nexo queda incompleta.\n\n## El dolo inicial\nLa diferencia con el incumplimiento contractual suele ubicarse en el tiempo. En la estafa, el engaño es anterior o simultáneo al acto por el que la víctima entrega su dinero. En el incumplimiento, el contrato fue sincero y la decisión de no cumplir llegó después.\n\nVerónica dice que quería subalquilar y devolver. Para refutarla no hace falta leer su mente. Alcanzan los datos externos: no tenía facultad para alquilar, su contrato había vencido, firmó cinco reservas por un mismo inmueble y con la misma fecha de ingreso, y no apartó el dinero. La segunda reserva ya vuelve inverosímil la buena fe. La quinta la descarta.\n\n## ¿Por qué no otra figura?\n[[cp:173]] prevé defraudaciones especiales. El inciso 2 sanciona a quien no restituye lo recibido en depósito, comisión, administración u otro título que produzca obligación de entregar o devolver. Allí la entrega inicial es lícita y el abuso es posterior. En nuestro caso, el dinero se obtuvo por engaño desde el comienzo, lo que conduce al artículo 172.\n\n## Un hecho o cinco\nHay cinco víctimas, cinco disposiciones patrimoniales y cinco momentos. La acusación debe tomar posición. Si son hechos independientes, rige el concurso real ([[cp:55]]): el mínimo es el mínimo mayor y el máximo es la suma aritmética de los máximos, con tope legal. La defensa puede plantear que existió una sola conducta o un delito continuado, por la unidad de plan. La pluralidad de damnificados y de engaños personales favorece la tesis de la independencia, pero hay que argumentarla.\n\n## La pieza: acusar oralmente\n[[cppcba:355]] exige, bajo pena de nulidad, los datos personales del imputado, una relación clara, precisa, circunstanciada y específica del hecho, los fundamentos y la calificación legal. Es también una excelente guía para hablar: primero el hecho, después la prueba y al final el derecho. En casos con varias víctimas conviene numerar los hechos y repetir en todos la misma estructura: fecha, persona, engaño, monto.",
+  "fuentes": [
+   "cp:172",
+   "cp:173",
+   "cp:55",
+   "cppcba:355",
+   "cppcba:193"
+  ],
+  "fiscal": [
+   "Numera los cinco hechos y usa la misma estructura en cada uno.",
+   "Muestra la cadena: ardid, error, disposición patrimonial y perjuicio.",
+   "Prueba el dolo inicial con datos externos.",
+   "Diferencia la estafa del incumplimiento contractual y del art. 173 inc. 2 CP.",
+   "Toma posición sobre el concurso (art. 55 CP)."
+  ],
+  "defensa": [
+   "Sostiene que hubo incumplimiento posterior y no engaño inicial.",
+   "Destaca la identidad real, la cuenta propia y los documentos firmados.",
+   "Discute la pluralidad de hechos: unidad de plan.",
+   "Cuestiona la idoneidad del engaño o el deber de verificar la titularidad.",
+   "Explora la reparación a los damnificados y sus efectos."
+  ],
+  "errores": [
+   "Enumerar los elementos sin mostrar la relación causal entre ellos.",
+   "Relatar los cinco hechos de forma confusa.",
+   "No responder al argumento de que el asunto es civil."
+  ],
+  "tribunal": [
+   "Si usó su nombre real y su propia cuenta, ¿dónde está el ardid?",
+   "¿Son cinco hechos o uno solo?"
+  ],
+  "guion": "Una llave, un anuncio y cinco reservas para el mismo día. Con eso, Verónica H. se quedó con el dinero de cinco personas. Voy a describir cada hecho en el mismo orden: fecha, víctima, engaño y monto. Después voy a explicar por qué esto no es un contrato incumplido, sino una estafa."
+ },
+ {
+  "id": "s10",
+  "titulo": "Dos robos y una pena por discutir",
+  "parte": "General",
+  "delito": "Concurso y determinación de la pena",
+  "rol": "defensor",
+  "pieza": "pedido_pena",
+  "minutos": 6,
+  "hechos": "Luciano F. (19 años al momento de los hechos) fue declarado autor de dos robos simples: el 3 de marzo arrebató con un empujón el celular de un peatón y el 5 de marzo rompió la ventanilla de un auto y se llevó un estéreo. No usó armas ni causó lesiones.\nEs su primera causa. Terminó el secundario durante el proceso, trabaja como ayudante de albañil y devolvió el celular. El fiscal pide tres años y ocho meses de prisión efectiva.",
+  "prueba": [
+   "Informe socioambiental: vive con la madre y dos hermanos menores; el padre está ausente.",
+   "Certificado de finalización del secundario.",
+   "Constancia laboral de su empleador.",
+   "Informe de antecedentes: sin condenas.",
+   "Acta de devolución del celular. El estéreo no se recuperó.",
+   "Informe psicológico: inmadurez y consumo problemático en marzo, con tratamiento iniciado."
+  ],
+  "pregunta": "¿Cuál es la escala penal del concurso y qué argumentos permiten llegar a una pena de ejecución condicional?",
+  "clase": "## El problema\nLa discusión de la pena suele ser la parte más pobre de los alegatos. Se piden números sin razones. Aquí la culpabilidad ya está decidida: solo se litiga cuánto y cómo.\n\n## Primer paso: la escala\nSon dos hechos independientes, en días y circunstancias distintas. Corresponde el concurso real de [[cp:55]]: como mínimo, el mínimo mayor; como máximo, la suma aritmética de los máximos, sin exceder de cincuenta años.\n\nEl robo simple tiene una escala de un mes a seis años ([[cp:164]]). Entonces:\n- **Mínimo:** un mes.\n- **Máximo:** seis más seis, es decir, doce años.\n\nSi los hechos fueran una sola conducta con más de una tipicidad, regiría el concurso ideal de [[cp:54]], con la sola aplicación de la pena mayor. No es el caso: hay dos víctimas, dos días y dos acciones.\n\n## Segundo paso: las pautas\n[[cp:40]] ordena fijar la pena según las circunstancias atenuantes y agravantes del caso, conforme al artículo siguiente. [[cp:41]] las enumera en dos grupos:\n- **Objetivas:** naturaleza de la acción, medios empleados, extensión del daño y del peligro.\n- **Subjetivas:** edad, educación, costumbres, conducta precedente, motivos y, en especial, la miseria o la dificultad de ganarse el sustento.\n\nLa ley no indica cuáles atenúan y cuáles agravan. Es la parte quien debe explicar en qué sentido opera cada dato. Decir «tiene 19 años» no es un argumento. Sí lo es decir: «Tenía 19 años; el informe muestra inmadurez, y eso reduce el reproche».\n\nTambién hay que evitar la doble valoración. Si el fiscal agrava por «el uso de violencia», la respuesta es que la violencia ya integra el robo.\n\n## Tercer paso: la modalidad\n[[cp:26]] permite dejar en suspenso el cumplimiento en la primera condena a prisión que no exceda de tres años. La misma facultad rige en los concursos si la pena impuesta no supera ese límite. Lo decisivo es la pena concreta, no el máximo en abstracto.\n\nLa decisión debe fundarse, bajo sanción de nulidad, en la personalidad moral, la actitud posterior al delito, los motivos, la naturaleza del hecho y las demás circunstancias que demuestren la inconveniencia de la prisión efectiva. Cada una tiene en este caso una prueba: secundario terminado, trabajo, devolución y tratamiento.\n\nLa condicionalidad no es impunidad. [[cp:27 bis]] obliga a fijar reglas de conducta entre dos y cuatro años. Una defensa seria las propone: continuar el tratamiento, mantener el trabajo y reparar el estéreo.\n\n## El pedido\nEl número debe ser defendible. Pedir el mínimo de un mes por dos robos puede restar seriedad. Un pedido situado por debajo de los tres años, con reglas concretas, le ofrece al tribunal una salida que puede fundar. El fiscal pide ocho meses más que el límite legal: esa es la distancia real de la discusión.",
+  "fuentes": [
+   "cp:26",
+   "cp:27 bis",
+   "cp:40",
+   "cp:41",
+   "cp:54",
+   "cp:55",
+   "cp:164"
+  ],
+  "fiscal": [
+   "Construye correctamente la escala: un mes a doce años.",
+   "Explica por qué se aparta del mínimo con circunstancias concretas.",
+   "Evita valorar dos veces la violencia o la fuerza propias del robo.",
+   "Justifica la prisión efectiva por la reiteración en 48 horas.",
+   "Contesta los atenuantes que ofrecerá la defensa."
+  ],
+  "defensa": [
+   "Construye la escala con el art. 55 CP: un mes a doce años.",
+   "Ordena los atenuantes según el art. 41 CP y explica en qué sentido opera cada uno.",
+   "Apoya la condicionalidad en las pautas del art. 26 CP.",
+   "Ofrece reglas de conducta concretas (art. 27 bis CP).",
+   "Pide un número preciso y defendible, no superior a tres años."
+  ],
+  "errores": [
+   "Sumar los mínimos o calcular mal el máximo del concurso.",
+   "Creer que la condicional se excluye porque el máximo en abstracto supera los tres años.",
+   "Enumerar atenuantes sin explicar su sentido."
+  ],
+  "tribunal": [
+   "Fueron dos hechos en 48 horas. ¿Por qué deberíamos confiar en que no habrá un tercero?",
+   "¿Qué reglas de conducta propone en concreto?"
+  ],
+  "guion": "El señor fiscal pide tres años y ocho meses. Ocho meses. Esa es la distancia entre que Luciano siga trabajando, estudiando y en tratamiento, o que todo eso se corte. Voy a explicar primero la escala, después los atenuantes y por último qué obligaciones está dispuesto a cumplir."
+ },
+ {
+  "id": "s11",
+  "titulo": "Un solo testigo",
+  "parte": "Especial",
+  "delito": "Abuso sexual y prueba del testimonio único",
+  "rol": "fiscal",
+  "pieza": "alegato_clausura",
+  "minutos": 9,
+  "hechos": "Paula S. (28 años) trabajaba como administrativa. Denunció que el 12 de agosto, después del horario de atención, su jefe, Hugo N. (52 años), cerró la puerta de la oficina y la sometió a tocamientos de contenido sexual contra su voluntad, mientras le decía: «Acá las renovaciones las firmo yo». Su contrato vencía en dos semanas. No hubo otros testigos.\nPaula contó lo ocurrido a una amiga esa noche y denunció a los nueve días, cuando supo que no le renovarían. Hugo niega el hecho y sostiene que la denuncia es una represalia.",
+  "prueba": [
+   "Declaración de Paula S. en el debate: coherente en lo central; imprecisa sobre la hora (dijo 18.30 y luego 19).",
+   "Testimonio de la amiga: recibió un mensaje a las 20.14, «Me pasó algo horrible con Hugo», y luego la vio angustiada.",
+   "Registro de la alarma: último cierre a las 19.22, con el código de Hugo.",
+   "Pericia psicológica: relato sin indicadores de fabulación e indicadores de angustia.",
+   "Nota interna del 5 de agosto que recomendaba renovar el contrato, firmada por Hugo.",
+   "Testimonio de dos empleados: trato correcto de Hugo."
+  ],
+  "pregunta": "¿Puede fundarse una condena en el testimonio de la víctima como única prueba directa? ¿Qué debe demostrar la acusación para superar la duda?",
+  "clase": "## El problema\nMuchos hechos contra la integridad sexual ocurren sin terceros. Que haya una sola testigo directa no impide condenar ni obliga a hacerlo. Obliga a trabajar mejor la prueba.\n\n## El encuadre\nEl primer párrafo de [[cp:119]] reprime con seis meses a cuatro años a quien abusare sexualmente de una persona cuando mediare violencia, amenaza, abuso coactivo o intimidatorio de una relación de dependencia, de autoridad o de poder, entre otros supuestos. En este caso son centrales la relación laboral y la frase sobre la renovación. No hace falta probar una resistencia física heroica: la ley describe la situación de poder.\n\nSi resultan aplicables circunstancias agravantes, deben estar descriptas en la acusación. Conviene revisar el artículo completo antes de afirmarlas. La acción depende de instancia privada en los términos del [[cp:72]], y la denuncia de Paula cumple esa exigencia.\n\n## No hay prueba tasada\nEn Córdoba los hechos pueden acreditarse por cualquier medio de prueba ([[cppcba:192]]), y se valoran según la sana crítica racional ([[cppcba:193]]). No existe una regla que exija dos testigos. Tampoco existe una regla que obligue a creerle a quien denuncia. El lugar común «en estos delitos la víctima siempre dice la verdad» es tan débil como «es su palabra contra la mía».\n\n## Cómo se construye la credibilidad\nResulta útil ordenar el examen en tres preguntas:\n- **Coherencia interna.** ¿El núcleo del relato se mantiene? La diferencia entre 18.30 y 19 es periférica. Hay que decirlo y explicar por qué.\n- **Corroboración externa.** ¿Hay datos independientes que encajen? El mensaje de las 20.14, el cierre con el código de Hugo a las 19.22 y la angustia que percibió la amiga.\n- **Motivo alternativo.** ¿Existe una razón para declarar falsamente? La defensa propone la represalia. Pero el mensaje a la amiga es anterior a la noticia de la no renovación. Además, el propio Hugo había recomendado renovar el 5 de agosto: hay que explicar qué cambió después del 12.\n\nSon criterios de orden, no requisitos que, sumados, produzcan una condena automática.\n\n## Lo que la pericia no dice\n«Sin indicadores de fabulación» no significa «dice la verdad». La credibilidad la decide el tribunal. Presentar la pericia como un detector de mentiras es un error técnico que la defensa va a aprovechar.\n\n## La duda\nLa duda sobre los hechos favorece al imputado ([[cppcba:406]]). La Corte precisó que no puede ser pura subjetividad y que los elementos deben valorarse en conjunto ([[f:martinez]]). También exige que quien revisa la condena trate en serio los agravios sobre la prueba ([[f:casal]] y [[f:barrera]], este último originado en Córdoba). Un alegato que deja cabos sueltos produce una sentencia frágil.\n\nAdemás, la prueba decisiva debe haber podido ser controlada por la defensa ([[f:benitez]]). Que Paula haya declarado y respondido preguntas en el debate fortalece la acusación.\n\n## El tono\nSe habla con precisión y sobriedad. Se describe lo necesario para la calificación y nada más. No se atacan estereotipos con otros estereotipos.",
+  "fuentes": [
+   "cp:119",
+   "cp:72",
+   "cppcba:192",
+   "cppcba:193",
+   "cppcba:406",
+   "f:martinez",
+   "f:casal",
+   "f:barrera",
+   "f:benitez"
+  ],
+  "fiscal": [
+   "Afirma que no hay prueba tasada: arts. 192 y 193 CPP.",
+   "Ordena la credibilidad: coherencia, corroboración y motivo alternativo.",
+   "Explica la imprecisión horaria como dato periférico.",
+   "Usa la cronología: el mensaje de las 20.14 es anterior a la no renovación.",
+   "Encuadra en el art. 119, primer párrafo, por abuso de una relación de dependencia o autoridad.",
+   "Usa la pericia en su justa medida."
+  ],
+  "defensa": [
+   "Plantea la duda con respeto por la denunciante.",
+   "Trabaja contradicciones relevantes y no cualquier diferencia menor.",
+   "Sostiene un motivo alternativo con apoyo en la prueba.",
+   "Marca los límites de la pericia psicológica.",
+   "Señala qué investigación faltó."
+  ],
+  "errores": [
+   "Decir que la pericia prueba que el relato es verdadero.",
+   "Ocultar la contradicción sobre la hora.",
+   "Usar estereotipos, de cualquier signo, en lugar de prueba."
+  ],
+  "tribunal": [
+   "¿Por qué tardó nueve días en denunciar?",
+   "Si sacamos la declaración de la víctima, ¿qué prueba queda?"
+  ],
+  "guion": "Señores jueces: a las 19.22 se cerró la oficina con el código del acusado. A las 20.14 Paula escribió: «Me pasó algo horrible con Hugo». Ese mensaje existía antes de cualquier problema con la renovación. Les propongo examinar su relato con tres preguntas: si es coherente, si está corroborado y si hay una razón para mentir."
+ },
+ {
+  "id": "s12",
+  "titulo": "Suspensión del proceso a prueba con fiscal en contra",
+  "parte": "General",
+  "delito": "Robo simple y suspensión del proceso a prueba",
+  "rol": "defensor",
+  "pieza": "suspension_prueba",
+  "minutos": 7,
+  "hechos": "Agustín E. (23 años), estudiante, está imputado por robo simple. El 8 de junio, en una feria, arrancó una mochila que un vendedor sostenía de una correa, corrió treinta metros y la soltó. El vendedor recuperó todo, salvo un parlante portátil que se rompió.\nAgustín no tiene condenas. Ofrece pagar el parlante en dos cuotas y hacer 60 horas de tareas comunitarias. El vendedor aceptó la reparación. La fiscal se opuso con esta única frase: «La fiscalía se opone por razones de política criminal».",
+  "prueba": [
+   "Informe de antecedentes: sin condenas.",
+   "Presupuesto del parlante y ofrecimiento de pago.",
+   "Acta con la conformidad del damnificado.",
+   "Constancia de alumno regular y de trabajo de medio tiempo.",
+   "Dictamen fiscal de oposición, sin otro fundamento que el citado.",
+   "La solicitud fue presentada dentro del plazo legal."
+  ],
+  "pregunta": "Si el máximo del robo simple es de seis años y la fiscal se opone, ¿cómo se funda la procedencia de la suspensión del proceso a prueba?",
+  "clase": "## El problema\nHay dos obstáculos. El primero es la pena: el máximo en abstracto supera los tres años. El segundo es la oposición fiscal, que el código cordobés declara vinculante cuando está fundamentada. Todo el caso pasa por esa última palabra.\n\n## Primer obstáculo: la pena\n[[cp:164]] prevé un mes a seis años. [[cp:76 bis]] menciona en su primer párrafo los delitos cuyo máximo no exceda de tres años. Pero su cuarto párrafo agrega otro supuesto: si las circunstancias permitieran dejar en suspenso el cumplimiento de la condena aplicable y hubiese consentimiento del fiscal, el tribunal podrá suspender el juicio.\n\nEn [[f:acosta]] la Corte rechazó la lectura que limitaba el instituto a los delitos con máximo de tres años. La consideró una exégesis irrazonable, porque dejaba inoperante el cuarto párrafo y extendía la punibilidad contra el principio pro homine.\n\nEl código local lo dice de modo expreso. [[cppcba:360 bis]], inciso 1, admite la suspensión cuando, según el pronóstico punitivo hipotético concreto, pueda dejarse en suspenso la condena. Ese pronóstico remite a [[cp:26]]: primera condena que no exceda de tres años. Agustín no tiene condenas, el hecho fue breve y el daño, menor.\n\n## Segundo obstáculo: la oposición\nEl mismo artículo 360 bis dispone que la oposición del Ministerio Público, fundamentada en razones de política criminal o en la necesidad de que el caso se resuelva en juicio, será vinculante. La defensa no debe negar esta regla: debe leerla completa. La norma no dice que toda oposición vincula. Dice que vincula la oposición fundamentada.\n\n«Razones de política criminal» es el nombre de una categoría, no una razón. Una oposición fundada tendría que explicar qué característica de este hecho o de este imputado aconseja el juicio. Si bastara con repetir la fórmula, el control judicial desaparecería.\n\nLa fiscal puede ampliar sus fundamentos en la audiencia. Hay que estar preparado para esa posibilidad con una respuesta sobre el fondo.\n\n## Los demás requisitos\n- **Sin funcionario público** involucrado en ejercicio de sus funciones.\n- **Reparación** razonable y proporcional, según las posibilidades. El ofrecimiento no implica confesión.\n- **Oportunidad:** hasta cinco días de vencido el término para ofrecer prueba.\n- **Víctima citada** y oída. Aquí, además, prestó conformidad.\n\nEl artículo 76 bis excluye los delitos reprimidos con inhabilitación. El robo simple no la prevé.\n\n## Un límite que hay que conocer\nEn [[f:gongora]] la Corte sostuvo que la suspensión es incompatible con el artículo 7 de la Convención de Belém do Pará en casos de violencia contra la mujer. No se aplica aquí, y conviene decirlo si la fiscal intenta generalizar la restricción.\n\n## Cómo se pide\nLa audiencia es breve. La secuencia eficaz es: requisitos cumplidos, obstáculo de la pena, obstáculo de la oposición y propuesta concreta de reglas. El tribunal debe salir con una propuesta que pueda copiar en su resolución.",
+  "fuentes": [
+   "cp:76 bis",
+   "cp:26",
+   "cp:164",
+   "cppcba:360 bis",
+   "f:acosta",
+   "f:gongora"
+  ],
+  "fiscal": [
+   "Funda la oposición en datos del caso y no en una fórmula.",
+   "Invoca el carácter vinculante del art. 360 bis CPP.",
+   "Explica por qué el conflicto requiere un juicio.",
+   "Discute la suficiencia de la reparación.",
+   "Contesta «Acosta»: el consentimiento fiscal sigue siendo relevante."
+  ],
+  "defensa": [
+   "Recorre los requisitos del art. 360 bis CPP con una prueba para cada uno.",
+   "Supera el tope de tres años con el art. 76 bis, cuarto párrafo, CP, el art. 360 bis inc. 1 CPP y «Acosta».",
+   "Sostiene que solo vincula la oposición fundamentada.",
+   "Muestra el pronóstico de condena condicional (art. 26 CP).",
+   "Cierra con una propuesta concreta de reparación y reglas."
+  ],
+  "errores": [
+   "Afirmar que la oposición fiscal nunca vincula: el art. 360 bis dice otra cosa.",
+   "No tener respuesta si la fiscal amplía sus fundamentos en la audiencia.",
+   "Confundir la reparación ofrecida con una confesión."
+  ],
+  "tribunal": [
+   "El código dice que la oposición fiscal es vinculante. ¿Qué margen tengo?",
+   "¿Y si la fiscal funda ahora su oposición?"
+  ],
+  "guion": "Señor juez: la fiscalía dijo «razones de política criminal» y no dijo cuáles. Voy a mostrar que se cumplen todos los requisitos, que el máximo de seis años no es un obstáculo y que la ley solo declara vinculante la oposición fundamentada. Termino con una propuesta concreta de reparación."
+ }
+]

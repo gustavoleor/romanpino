@@ -1,0 +1,583 @@
+{
+ "piezas": {
+  "alegato_apertura": {
+   "nombre": "Alegato de apertura",
+   "para": "Prometer qué se va a probar, sin valorar prueba que todavía no se produjo.",
+   "pasos": [
+    "Una frase que resuma el caso",
+    "Los hechos en orden cronológico",
+    "Qué prueba va a mostrar cada hecho",
+    "Encuadre legal breve",
+    "Qué se va a pedir al final"
+   ],
+   "criterios": [
+    "Tema del caso en una frase",
+    "Relato cronológico y claro",
+    "Anuncio de la prueba sin alegar sobre ella",
+    "Encuadre jurídico correcto",
+    "Cierre con petición"
+   ]
+  },
+  "alegato_clausura": {
+   "nombre": "Alegato de clausura",
+   "para": "Convencer al tribunal con la prueba ya producida.",
+   "pasos": [
+    "Frase inicial y anuncio de los puntos",
+    "Hecho que se considera probado o no probado",
+    "Prueba de cada proposición",
+    "Encuadre legal",
+    "Respuesta al mejor argumento contrario",
+    "Petición concreta"
+   ],
+   "criterios": [
+    "Proposiciones fácticas claras",
+    "Valoración conjunta de la prueba",
+    "Encuadre jurídico correcto",
+    "Refutación del argumento contrario",
+    "Petición concreta"
+   ]
+  },
+  "prision_preventiva": {
+   "nombre": "Audiencia de prisión preventiva",
+   "para": "Discutir el peligro procesal, no la culpabilidad.",
+   "pasos": [
+    "Qué se pide",
+    "Probabilidad del hecho",
+    "Peligro procesal concreto, con datos",
+    "Por qué alcanzan o no alcanzan otras medidas",
+    "Petición"
+   ],
+   "criterios": [
+    "Distinción entre mérito y peligro procesal",
+    "Datos concretos del peligro",
+    "Norma aplicable",
+    "Análisis de alternativas",
+    "Petición concreta"
+   ]
+  },
+  "planteo_nulidad": {
+   "nombre": "Planteo de nulidad o exclusión probatoria",
+   "para": "Lograr que una prueba no pueda valorarse.",
+   "pasos": [
+    "Acto que se ataca",
+    "Garantía violada",
+    "Por qué no hay excepción aplicable",
+    "Perjuicio y alcance de la exclusión",
+    "Oportunidad y petición"
+   ],
+   "criterios": [
+    "Identificación del acto viciado",
+    "Garantía y norma",
+    "Descarte de excepciones",
+    "Extensión de la exclusión",
+    "Petición y oportunidad"
+   ]
+  },
+  "acusacion": {
+   "nombre": "Acusación oral",
+   "para": "Describir el hecho con precisión y fundar la calificación.",
+   "pasos": [
+    "Quién está acusado",
+    "Cada hecho: cuándo, dónde, quién, qué y a quién",
+    "Prueba que lo sostiene",
+    "Calificación legal elemento por elemento",
+    "Petición"
+   ],
+   "criterios": [
+    "Hecho claro, preciso y circunstanciado",
+    "Correspondencia entre hecho y prueba",
+    "Subsunción elemento por elemento",
+    "Orden cuando hay varios hechos",
+    "Petición concreta"
+   ]
+  },
+  "pedido_pena": {
+   "nombre": "Audiencia de determinación de la pena",
+   "para": "Discutir cuánto, cómo y por qué.",
+   "pasos": [
+    "Escala penal",
+    "Agravantes o atenuantes con su prueba",
+    "Modalidad de cumplimiento",
+    "Reglas propuestas",
+    "Pena concreta"
+   ],
+   "criterios": [
+    "Escala correcta",
+    "Atenuantes y agravantes explicados",
+    "Modalidad fundada",
+    "Humanización sin lugares comunes",
+    "Pedido numérico concreto"
+   ]
+  },
+  "suspension_prueba": {
+   "nombre": "Audiencia de suspensión del proceso a prueba",
+   "para": "Mostrar que se cumplen los requisitos y proponer reglas.",
+   "pasos": [
+    "Qué se pide",
+    "Requisitos, uno por uno",
+    "Obstáculos y respuesta",
+    "Reparación y reglas",
+    "Petición"
+   ],
+   "criterios": [
+    "Requisitos ordenados",
+    "Respuesta a la oposición",
+    "Uso correcto de la norma y del precedente",
+    "Propuesta de reparación",
+    "Petición concreta"
+   ]
+  },
+  "interrogatorio": {
+   "nombre": "Examen directo de testigo",
+   "para": "Que el testigo cuente la historia con sus palabras.",
+   "pasos": [
+    "Acreditar al testigo",
+    "Ubicar tiempo y lugar",
+    "Qué percibió",
+    "Detalles relevantes",
+    "Cierre fuerte"
+   ],
+   "criterios": [
+    "Preguntas abiertas y simples",
+    "Un hecho por pregunta",
+    "Sin preguntas sugestivas, capciosas ni indicativas",
+    "Orden del relato",
+    "Obtención de la información clave"
+   ]
+  },
+  "contraexamen": {
+   "nombre": "Contraexamen de testigo",
+   "para": "Obtener pocos puntos útiles y sentarse.",
+   "pasos": [
+    "Objetivo de cada bloque",
+    "Preguntas cortas sobre un hecho",
+    "Confrontar con lo declarado antes",
+    "No discutir con el testigo",
+    "Cerrar en un punto alto"
+   ],
+   "criterios": [
+    "Objetivos definidos",
+    "Un hecho por pregunta",
+    "Control sin discutir",
+    "Formulación admisible según el art. 132 CPP Córdoba",
+    "Uso de la inconsistencia"
+   ]
+  },
+  "alegato_interrumpido": {
+   "nombre": "Alegato con jueces que interrumpen",
+   "para": "Contestar primero y después volver al argumento.",
+   "pasos": [
+    "Responder la pregunta en la primera frase",
+    "Fundar",
+    "Retomar el hilo"
+   ],
+   "criterios": [
+    "Respuesta directa",
+    "Fundamento legal y probatorio",
+    "Recuperación del hilo",
+    "Serenidad",
+    "Petición concreta"
+   ]
+  },
+  "habla": {
+   "nombre": "Ejercicio de expresión",
+   "para": "Hablar claro, con pausas y sin muletillas.",
+   "pasos": [],
+   "criterios": [
+    "Claridad",
+    "Orden",
+    "Frases cortas",
+    "Vocabulario preciso",
+    "Cierre"
+   ]
+  }
+ },
+ "oratoria": [
+  {
+   "id": "o01",
+   "titulo": "Un minuto sin muletillas",
+   "area": "Muletillas",
+   "minutos": 1,
+   "consigna": "Contá qué hiciste ayer, de la mañana a la noche. Regla única: cuando aparezca un «eh», un «este» o un «o sea», reemplazalo por silencio.",
+   "tip": "El silencio de un segundo que a vos te parece eterno, al que escucha le parece seguridad."
+  },
+  {
+   "id": "o02",
+   "titulo": "Trabalenguas con sentencia",
+   "area": "Dicción",
+   "minutos": 2,
+   "consigna": "Leé en voz alta, tres veces, cada vez un poco más rápido y sin perder letras: «El procesado procuró probar la improcedencia de la prueba propuesta. La prueba propuesta, improcedente o precaria, precisaba precisión.»",
+   "tip": "Exagerá la boca en la primera lectura. La claridad viene de los labios y la lengua, no del volumen."
+  },
+  {
+   "id": "o03",
+   "titulo": "Punto y silencio",
+   "area": "Pausas",
+   "minutos": 2,
+   "consigna": "Explicá qué es la presunción de inocencia. Después de cada frase hacé una pausa completa y contá mentalmente «uno, dos».",
+   "tip": "Una idea por frase. Punto. Silencio. La siguiente."
+  },
+  {
+   "id": "o04",
+   "titulo": "Explicarle a un cliente",
+   "area": "Lenguaje claro",
+   "minutos": 3,
+   "consigna": "Tu cliente fue imputado por lesiones leves y nunca pisó un tribunal. Explicale en qué situación está, qué puede pasar y qué tiene que hacer. No uses ninguna palabra que no entendería alguien que no estudió derecho.",
+   "tip": "Si se escapa una palabra técnica, traducila en la misma frase."
+  },
+  {
+   "id": "o05",
+   "titulo": "Reclamo firme y educado",
+   "area": "Vida diaria",
+   "minutos": 2,
+   "consigna": "Llamás a la empresa de internet: hace nueve días que no tenés servicio y te siguen cobrando. Hacé el reclamo con esta estructura: qué pasó, desde cuándo, qué querés y para cuándo.",
+   "tip": "Pedí una sola cosa concreta, con fecha. Bajá el volumen cuando quieras más firmeza."
+  },
+  {
+   "id": "o06",
+   "titulo": "Tres razones",
+   "area": "Argumentación",
+   "minutos": 2,
+   "consigna": "Defendé una opinión propia sobre cualquier tema cotidiano. Anunciá «tengo tres razones», desarrollá cada una con un ejemplo y cerrá repitiendo la conclusión.",
+   "tip": "Numerar en voz alta ordena a quien escucha y también a quien habla."
+  },
+  {
+   "id": "o07",
+   "titulo": "El caso en treinta segundos",
+   "area": "Síntesis",
+   "minutos": 1,
+   "consigna": "Pensá en un caso que hayas llevado o visto, sin dar nombres reales. Resumilo en treinta segundos: quién hizo qué, qué se discute y qué pedís.",
+   "tip": "Si no entra en treinta segundos, todavía no encontraste el centro del caso."
+  },
+  {
+   "id": "o08",
+   "titulo": "Denuncia oral ordenada",
+   "area": "Relato",
+   "minutos": 3,
+   "consigna": "Hacé de denunciante: te sustrajeron la bicicleta de la puerta de un comercio. Relatá el hecho en orden: día, hora, lugar, qué viste, qué faltó y qué testigos hay. Sin opiniones ni adjetivos.",
+   "tip": "Verbos en pasado simple: «vi», «salí», «faltaba». Dejá afuera lo que suponés."
+  },
+  {
+   "id": "o09",
+   "titulo": "Contestar una pregunta difícil",
+   "area": "Presión",
+   "minutos": 2,
+   "consigna": "Un juez te pregunta: «Doctor/a, ¿usted le cree a su propio cliente?». Contestá en una frase, fundá en dos y volvé a tu argumento.",
+   "tip": "Respirá antes de contestar. La primera frase tiene que ser la respuesta."
+  },
+  {
+   "id": "o10",
+   "titulo": "Defender lo contrario",
+   "area": "Argumentación",
+   "minutos": 3,
+   "consigna": "Elegí una posición que no compartas y defendela con honestidad, como si fuera tu cliente. Usá un hecho, un valor y una consecuencia.",
+   "tip": "Quien puede exponer bien el argumento ajeno, refuta mejor."
+  },
+  {
+   "id": "o11",
+   "titulo": "Lectura con intención",
+   "area": "Entonación",
+   "minutos": 2,
+   "consigna": "Leé en voz alta como si estuvieras ante un tribunal: «El imputado no tiene que probar nada. La que tiene que probar es la acusación. Y la acusación, señores jueces, no probó.» Hacelo tres veces y cambiá cada vez la palabra más fuerte.",
+   "tip": "El énfasis se logra bajando la velocidad, no gritando."
+  },
+  {
+   "id": "o12",
+   "titulo": "Charla difícil",
+   "area": "Vida diaria",
+   "minutos": 2,
+   "consigna": "Tenés que decirle a un cliente que perdió el juicio. Empezá por la noticia, explicá el motivo en dos frases y terminá con las opciones que quedan.",
+   "tip": "No escondas la mala noticia detrás de una introducción larga."
+  }
+ ],
+ "audiencias": [
+  {
+   "id": "a01",
+   "titulo": "Prisión preventiva ante el juez de control",
+   "pieza": "prision_preventiva",
+   "roles": [
+    "defensor",
+    "fiscal"
+   ],
+   "hechos": "Bruno T. (24 años) está detenido hace tres días. Se le imputa un robo con un cuchillo a un kiosquero, a quien le causó un corte leve en la mano. Vive con su pareja y una hija de dos años en la misma casa desde hace cuatro años. Hace changas de pintura. Tiene una condena anterior de dos años en suspenso, vencida hace seis. Al ser detenido corrió media cuadra. El kiosquero lo conoce del barrio.",
+   "ia": "Sos la contraparte y también el juez de control. Alterná: primero la contraparte contesta el argumento con un dato del caso; después el juez hace UNA pregunta breve y exigente sobre peligro procesal o medidas alternativas.",
+   "voz": "Juez de control",
+   "abre": "Buenos días. Se abre la audiencia para tratar la prisión preventiva de Bruno T. Tiene la palabra. ¿Qué solicita y con qué fundamento?",
+   "fuentes": [
+    "cppcba:281",
+    "cppcba:281 bis",
+    "cppcba:281 ter",
+    "cp:26",
+    "cp:166"
+   ],
+   "fiscal": [
+    "Prueba la probabilidad del hecho sin convertir la audiencia en un juicio",
+    "Apoya el peligro en datos concretos: corrida, vínculo barrial con la víctima",
+    "Explica por qué no alcanzan otras medidas",
+    "Cita el artículo 281 bis o 281 ter para el indicio que usa"
+   ],
+   "defensa": [
+    "Distingue probabilidad del hecho y peligro procesal",
+    "Muestra arraigo con datos: casa, hija y trabajo",
+    "Relativiza la corrida de media cuadra",
+    "Ofrece medidas concretas en reemplazo de la prisión"
+   ]
+  },
+  {
+   "id": "a02",
+   "titulo": "Examen directo: la testigo del choque",
+   "pieza": "interrogatorio",
+   "roles": [
+    "fiscal"
+   ],
+   "hechos": "Homicidio culposo vial. Presentás a Estela R. (47 años), enfermera, que esperaba el colectivo en la esquina. Necesitás que cuente qué semáforo vio, a qué velocidad le pareció que venía el auto y qué hizo el conductor después.",
+   "ia": "Sos Estela R., testigo. Tu información: estabas a diez metros; mirabas el semáforo porque ibas a cruzar; viste rojo para el auto; el auto venía «muy fuerte» pero no podés decir una velocidad en números; escuchaste el golpe y viste caer la moto; corriste a asistir; el conductor se quedó y lloraba. Contestá SOLO lo que te preguntan, con lenguaje común, en una a tres frases. No regales información. Si la pregunta contiene la respuesta, es sugestiva: en ese caso contestá únicamente como juez «No ha lugar. Reformule, doctor/a: la pregunta es sugestiva».",
+   "voz": "Estela R., testigo",
+   "abre": "Se hace pasar a la testigo Estela R., que prestó juramento. Doctor/a, puede comenzar el examen.",
+   "fuentes": [
+    "cppcba:132",
+    "cppcba:396",
+    "cp:84 bis"
+   ],
+   "fiscal": [
+    "Acredita a la testigo: quién es y por qué estaba allí",
+    "Ubica lugar, distancia y visibilidad",
+    "Obtiene el color del semáforo con una pregunta abierta",
+    "Obtiene la conducta posterior del conductor",
+    "No formula preguntas sugestivas"
+   ],
+   "defensa": []
+  },
+  {
+   "id": "a03",
+   "titulo": "Contraexamen: el policía que vio todo",
+   "pieza": "contraexamen",
+   "roles": [
+    "defensor"
+   ],
+   "hechos": "Robo en la vía pública, de noche. El agente Molina declaró en el debate que vio a tu defendido «perfectamente» desde el patrullero, a unos treinta metros, en el momento del arrebato. En el acta, firmada una hora después, escribió: «se observa a un masculino que corre, sin visualizar rostro». El alumbrado de la cuadra estaba roto, según un informe municipal.",
+   "ia": "Sos el agente Molina, testigo. Mantenés que lo viste «perfectamente». Si te preguntan por el acta, admitís que la firmaste y que dice «sin visualizar rostro». Si te preguntan por la luz, admitís que varios focos no andaban. Si te preguntan «por qué», aprovechá para dar una explicación larga que perjudique a la defensa. Contestá en una a tres frases. Si la pregunta es sugestiva, capciosa o indicativa, contestá únicamente como juez: «No ha lugar. Reformule, doctor/a».",
+   "voz": "Agente Molina",
+   "abre": "El agente Molina ya respondió al fiscal. Defensa, su turno para interrogar al testigo.",
+   "fuentes": [
+    "cppcba:132",
+    "cppcba:396",
+    "cppcba:397"
+   ],
+   "fiscal": [],
+   "defensa": [
+    "Obtiene distancia y horario",
+    "Obtiene la falta de iluminación",
+    "Fija que el acta fue firmada una hora después del hecho",
+    "Confronta «perfectamente» con «sin visualizar rostro»",
+    "No pregunta «por qué» y se detiene en el punto más alto"
+   ]
+  },
+  {
+   "id": "a04",
+   "titulo": "Alegato ante un tribunal que interrumpe",
+   "pieza": "alegato_interrumpido",
+   "roles": [
+    "defensor",
+    "fiscal"
+   ],
+   "hechos": "Robo en un comercio. La única prueba directa contra Joel F. es el reconocimiento del dueño, que lo vio cuatro segundos con gorra. Hay además una huella de Joel en la puerta de vidrio, pero él era cliente habitual. No se recuperó el dinero.",
+   "ia": "Sos un juez de cámara exigente y respetuoso. En cada turno interrumpí con UNA sola pregunta breve sobre el punto más débil de lo que se acaba de decir. No des la solución ni felicites.",
+   "voz": "Tribunal",
+   "abre": "Pueden alegar. Le aviso que el tribunal va a hacer preguntas. Lo escuchamos.",
+   "fuentes": [
+    "cppcba:193",
+    "cppcba:406",
+    "f:martinez",
+    "cp:164"
+   ],
+   "fiscal": [
+    "Une el reconocimiento con la huella",
+    "Se anticipa a la explicación del cliente habitual",
+    "Contesta cada pregunta en la primera frase",
+    "Formula una petición concreta"
+   ],
+   "defensa": [
+    "Ataca el reconocimiento: cuatro segundos y gorra",
+    "Explica la huella por la condición de cliente",
+    "Funda la duda en hechos y en el art. 406 CPP",
+    "Contesta cada pregunta en la primera frase",
+    "Pide la absolución"
+   ]
+  }
+ ],
+ "temas": [
+  {
+   "id": "t01",
+   "titulo": "Hurto y robo",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:162",
+    "cp:163",
+    "cp:164",
+    "cp:167"
+   ]
+  },
+  {
+   "id": "t02",
+   "titulo": "Homicidio simple y agravado",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:79",
+    "cp:80",
+    "cp:81"
+   ]
+  },
+  {
+   "id": "t03",
+   "titulo": "Lesiones leves, graves y gravísimas",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:89",
+    "cp:90",
+    "cp:91",
+    "cp:92"
+   ]
+  },
+  {
+   "id": "t04",
+   "titulo": "Amenazas y coacción",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:149 bis",
+    "cp:149 ter"
+   ]
+  },
+  {
+   "id": "t05",
+   "titulo": "Estafa y defraudaciones",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:172",
+    "cp:173"
+   ]
+  },
+  {
+   "id": "t06",
+   "titulo": "Encubrimiento",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:277"
+   ]
+  },
+  {
+   "id": "t07",
+   "titulo": "Atentado y resistencia a la autoridad",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:237",
+    "cp:238",
+    "cp:239"
+   ]
+  },
+  {
+   "id": "t08",
+   "titulo": "Portación y tenencia de armas",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:189 bis"
+   ]
+  },
+  {
+   "id": "t09",
+   "titulo": "Daño",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:183",
+    "cp:184"
+   ]
+  },
+  {
+   "id": "t10",
+   "titulo": "Violación de domicilio",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:150",
+    "cp:151"
+   ]
+  },
+  {
+   "id": "t11",
+   "titulo": "Lesiones culposas en el tránsito",
+   "parte": "Especial",
+   "fuentes": [
+    "cp:94",
+    "cp:94 bis"
+   ]
+  },
+  {
+   "id": "t12",
+   "titulo": "Error e inimputabilidad",
+   "parte": "General",
+   "fuentes": [
+    "cp:34"
+   ]
+  },
+  {
+   "id": "t13",
+   "titulo": "Legítima defensa y estado de necesidad",
+   "parte": "General",
+   "fuentes": [
+    "cp:34",
+    "cp:35"
+   ]
+  },
+  {
+   "id": "t14",
+   "titulo": "Tentativa y desistimiento",
+   "parte": "General",
+   "fuentes": [
+    "cp:42",
+    "cp:43",
+    "cp:44"
+   ]
+  },
+  {
+   "id": "t15",
+   "titulo": "Autoría y participación",
+   "parte": "General",
+   "fuentes": [
+    "cp:45",
+    "cp:46",
+    "cp:47"
+   ]
+  },
+  {
+   "id": "t16",
+   "titulo": "Concurso de delitos",
+   "parte": "General",
+   "fuentes": [
+    "cp:54",
+    "cp:55",
+    "cp:58"
+   ]
+  },
+  {
+   "id": "t17",
+   "titulo": "Prescripción de la acción",
+   "parte": "General",
+   "fuentes": [
+    "cp:59",
+    "cp:62",
+    "cp:63",
+    "cp:67"
+   ]
+  },
+  {
+   "id": "t18",
+   "titulo": "Condena condicional y pena",
+   "parte": "General",
+   "fuentes": [
+    "cp:26",
+    "cp:27 bis",
+    "cp:40",
+    "cp:41"
+   ]
+  }
+ ]
+}
