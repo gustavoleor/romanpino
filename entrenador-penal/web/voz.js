@@ -10,8 +10,8 @@ function aWav(partes) {
   return new Blob([b], { type: "audio/wav" });
 }
 class Grabador {
-  // o: { video, guardar, transcribir(blob, inicio) -> {texto}, alTexto(texto, pendiente), alNivel(0..1), alSegundo(s), alError(msg) }
-  constructor(o) { this.o = o; this.tramos = []; this.buf = []; this.n = 0; this.inicio = 0; this.muestras = 0; this.silencio = 0; this.habla = 0; this.cola = Promise.resolve(); this.pend = 0; this.pausado = false; this.trozos = []; }
+  // o: { video, guardar, transcribir(blob, inicio, vista) -> {texto}. Con vista: adelanto rápido; sin vista: texto definitivo, alTexto(texto, pendiente), alNivel(0..1), alSegundo(s), alError(msg) }
+  constructor(o) { this.o = o; this.tramos = []; this.grupo = null; this.fuerte = 0; this.buf = []; this.n = 0; this.inicio = 0; this.muestras = 0; this.silencio = 0; this.habla = 0; this.cola = Promise.resolve(); this.cola2 = Promise.resolve(); this.pend = 0; this.pausado = false; this.trozos = []; }
   async empezar() {
     const audio = { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true };
     if (opc.micro) audio.deviceId = { ideal: opc.micro };
@@ -44,16 +44,23 @@ class Grabador {
     this.o.alNivel?.(Math.min(1, rms * 7)); this.muestras += b.length;
     if (Math.floor(this.segundos) !== this.ult) { this.ult = Math.floor(this.segundos); this.o.alSegundo?.(this.ult); }
     if (opc.oido === "navegador") return;
-    this.buf.push(b); this.n += b.length; this.silencio = habla ? 0 : this.silencio + b.length; if (habla) this.habla += b.length;
+    this.buf.push(b); this.n += b.length; this.silencio = habla ? 0 : this.silencio + b.length; if (habla) { this.habla += b.length; this.fuerte = Math.max(rms, this.fuerte * .999); }
     const d = this.n / HZ;
     if (!this.habla && d > 3) { const q = this.buf.splice(0, this.buf.length - 5).reduce((a, x) => a + x.length, 0); this.n -= q; this.inicio += q / HZ; }  // solo silencio: no se manda
     else if (d >= 8 && this.silencio >= HZ * .6 || d >= 25) this.cortar();
   }
   cortar() {
     if (!this.habla || !this.n) { this.inicio += this.n / HZ; this.buf = []; this.n = 0; return; }
-    const w = aWav(this.buf), ini = this.inicio, t = { texto: "" }; this.tramos.push(t);
+    const w = aWav(this.buf), t = { texto: "" }, g = this.grupo ||= { ini: this.inicio, partes: [], n: 0, t: [] }; this.tramos.push(t);
+    const ini = this.inicio, hueco = Math.round((ini - g.ini) * HZ) - g.n; if (hueco > 0) { g.partes.push(new Float32Array(hueco)); g.n += hueco; }
+    g.partes.push(...this.buf); g.n += this.n; g.t.push(t);
     this.inicio += this.n / HZ; this.buf = []; this.n = 0; this.habla = 0; this.silencio = 0; this.pend++; this.avisar();
-    this.cola = this.cola.then(async () => { try { t.texto = (await this.o.transcribir(w, ini)).texto; } catch (e) { this.o.alError?.(e.message); } this.pend--; this.avisar(); });
+    this.cola = this.cola.then(async () => { try { if (!t.listo && !this.fin) { const x = (await this.o.transcribir(w, ini, true)).texto; if (!t.listo) t.texto = x; } } catch (e) { this.o.alError?.(e.message); } this.pend--; this.avisar(); });
+    if (g.n >= HZ * 20) this.definir();
+  }
+  definir() {  // el modelo preciso reescribe los tramos juntos: con más contexto se equivoca menos
+    const g = this.grupo; if (!g) return; this.grupo = null; const w = aWav(g.partes); g.partes = [];
+    this.cola2 = this.cola2.then(async () => { try { const x = (await this.o.transcribir(w, g.ini)).texto; g.t.forEach((t, i) => { t.listo = true; t.texto = i ? "" : x; }); } catch (e) { this.o.alError?.(e.message); } this.avisar(); });
   }
   avisar() { this.o.alTexto?.(this.texto, this.pend); }
   get texto() { return this.tramos.map(t => t.texto).filter(Boolean).join(" ") + (this.parcial ? " " + this.parcial : ""); }
@@ -69,11 +76,11 @@ class Grabador {
   soltar() { this.fin = true; this.flujo?.getTracks().forEach(t => t.stop()); this.ctx?.close().catch(() => { }); try { this.rn?.stop(); } catch { } }
   async terminar() {
     if (this.fin) return null;
-    if (opc.oido !== "navegador") this.cortar(); this.fin = true;
+    if (opc.oido !== "navegador") { this.cortar(); this.definir(); } this.fin = true;
     let blob = null;
     if (this.rec && this.rec.state !== "inactive") { await new Promise(r => { this.rec.onstop = r; this.rec.stop(); }); blob = new Blob(this.trozos, { type: this.rec.mimeType }); }
     if (this.rn) { this.rn.stop(); await new Promise(r => setTimeout(r, 900)); }
-    this.soltar(); await this.cola;
+    this.soltar(); await this.cola2; await this.cola;
     return { texto: this.texto.trim(), segundos: this.segundos, blob };
   }
 }

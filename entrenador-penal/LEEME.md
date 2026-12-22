@@ -6,8 +6,12 @@ Entrenador personal de derecho penal y litigación oral. Funciona en tu computad
 
 1. Descargá esta carpeta y descomprimila donde quieras, por ejemplo en Documentos.
 2. Tené instalado [Ollama](https://ollama.com/download).
-3. Hacé doble clic en `INSTALAR.bat`. Descarga unos 4 GB. Si Windows muestra «Windows protegió su PC», elegí **Más información** y **Ejecutar de todas formas**.
+3. Hacé doble clic en `INSTALAR.bat`. Descarga unos 5,5 GB. Si Windows muestra «Windows protegió su PC», elegí **Más información** y **Ejecutar de todas formas**.
 4. Si instala Python, cerrá la ventana y volvé a abrir `INSTALAR.bat`.
+
+## Actualizar a una versión nueva
+
+Cerrá la app, copiá los archivos nuevos sobre la carpeta `Estrado` y aceptá reemplazar. No borres `mis_datos`: ahí están tus prácticas. Después abrí `INSTALAR.bat` una vez.
 
 ## Usar
 
@@ -42,7 +46,8 @@ La parte oral nunca pasa de 15 minutos. El programa tiene 12 casos que alternan 
 | Dice que Ollama no está abierto | Abrí Ollama desde el menú Inicio y esperá unos segundos |
 | La IA tarda mucho | En Ajustes elegí un modelo más chico, por ejemplo `qwen3.5:2b`, después de descargarlo |
 | No escucha el micrófono | Hacé clic en el ícono a la izquierda de la dirección y permití el micrófono |
-| Transcribe mal | En Ajustes subí la precisión de la transcripción |
+| Transcribe mal | En Ajustes, tocá «Probar el micrófono» y seguí el consejo. Dejá la precisión en «Máxima». El texto que ves mientras hablás es un adelanto: el definitivo aparece unos segundos después |
+| Tarda mucho en transcribir | En Ajustes, bajá la precisión de la transcripción a «Básica» |
 
 Para descargar el modelo más chico, abrí la terminal de Windows y escribí:
 

@@ -150,6 +150,18 @@ class App(unittest.TestCase):
         self.assertEqual(nu._pistas("Me sacó el celular a punta de pistola."), ["cp:164", "cp:166", "cp:167", "cp:162", "cp:163", "cp:189 bis"])
         self.assertEqual(nu._pistas("Vendió un terreno que no era suyo."), [])
 
+    def test_transcripcion_en_dos_pasos(self):
+        """El adelanto usa el modelo liviano; si el preciso no carga, se usa el liviano y no se pierde la práctica."""
+        from motor import transcriptor as tr
+        cfg = dict(voz_final="large-v3-turbo"); real = tr._cargar
+        def falla(n):
+            if n != tr.VIVO: raise RuntimeError("sin internet")
+        try:
+            tr._cargar = lambda n: None
+            self.assertEqual((tr._elegir(cfg, False), tr._elegir(cfg, True)), (tr.VIVO, "large-v3-turbo"))
+            tr._cargar = falla; self.assertEqual(tr._elegir(cfg, True), tr.VIVO)
+        finally: tr._cargar = real
+
     def test_material_propio(self):
         i = pedir("POST", "/api/material?nombre=apunte.txt", "Apunte sobre la prevaricación jurisdiccional estudiada en clase, con ejemplos varios.".encode())[1]["id"]
         self.assertEqual(nu.buscar("prevaricación jurisdiccional apunte", 1)[0]["tipo"], "material")

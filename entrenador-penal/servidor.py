@@ -103,8 +103,9 @@ def transcribir(h):
     datos = h.rfile.read(h.largo(400_000_000))
     try: ini = max(0.0, float(h.q.get("inicio", 0)))
     except ValueError: ini = 0.0
-    r = tr.transcribir(io.BytesIO(datos), nu.config(), ini)
-    if h.q.get("sesion") and h.q.get("etapa") in ("oral", "replica", "audiencia"): nu.agregar_tramo(h.q["sesion"], h.q["etapa"], r, ini)
+    final = h.q.get("vista") != "1"  # vista=1: adelanto rápido que se muestra mientras se habla y no se guarda
+    r = tr.transcribir(io.BytesIO(datos), nu.config(), ini, final, nu.nombres_del_caso(h.q["sesion"]) if h.q.get("sesion") else "")
+    if final and h.q.get("sesion") and h.q.get("etapa") in ("oral", "replica", "audiencia"): nu.agregar_tramo(h.q["sesion"], h.q["etapa"], r, ini)
     return r
 
 

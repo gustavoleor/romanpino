@@ -13,8 +13,8 @@ LIMITE = 15 * 60
 RE_ID = re.compile(r"^[a-z0-9-]{3,40}$")
 CFG = dict(ia="ollama", ollama_url="http://127.0.0.1:11434", modelo="qwen3.5:4b", contexto=8192,
            nube_url="https://generativelanguage.googleapis.com/v1beta/openai", nube_modelo="", nube_clave="",
-           whisper="small", nombre="")
-CFG_VALIDA = dict(ia={"ollama", "nube", "ninguna"}, whisper={"tiny", "base", "small", "medium", "large-v3-turbo"})
+           voz_final="large-v3-turbo", nombre="")
+CFG_VALIDA = dict(ia={"ollama", "nube", "ninguna"}, voz_final={"small", "medium", "large-v3-turbo"})
 candado = threading.RLock()
 
 
@@ -286,6 +286,16 @@ def agregar_tramo(sid, etapa, r, inicio):
         s["tramos"].setdefault(etapa, []).append(dict(inicio=inicio, texto=r["texto"], palabras=r["palabras"], duracion=r["duracion"]))
         s["tramos"][etapa].sort(key=lambda t: t["inicio"])
         guardar(s)
+
+
+def nombres_del_caso(sid):
+    """Nombres propios de los hechos y la prueba, para que la transcripción los escriba bien."""
+    s = sesion(sid)
+    if s["tipo"] == "oratoria": return ""
+    c = caso(s["ref"]) if s["tipo"] == "caso" else escenario(s["ref"])
+    t = c["hechos"] + " " + " ".join(c.get("prueba", []))
+    ns = re.findall(r"(?<=[a-záéíóúñü,;] )(?:[A-ZÁÉÍÓÚÑ][a-záéíóúñü]{2,})(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñü]{2,})*", t)
+    return ", ".join(list(dict.fromkeys(ns))[:25])
 
 
 def borrar_tramos(sid, etapa):
