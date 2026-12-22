@@ -113,20 +113,24 @@ class App(unittest.TestCase):
     def test_ia_que_inventa(self):
         """Lo que la IA atribuye sin que se haya dicho, o lo que opina de derecho, no llega al usuario."""
         def falsa(cfg, sis, msg, esq=None, *a):
-            if "puntos" in esq["properties"]:
-                return dict(puntos=[dict(n=1, estado="si", cita="el acusado confesó todo ante el juez"), dict(n=2, estado="si", cita="la víctima describió el arma")], problema="si",
-                            errores=[dict(n=1, cometido=True, cita="frase que nadie dijo jamás acá"), dict(n=2, cometido=True, cita="la víctima describió el arma")])
+            if "estado" in esq["properties"]:
+                c = nu.PROGRAMA[1]
+                return dict(estado="si", frases=[1] if c["defensa"][1] in msg or c["errores"][0] in msg else [999])
             return dict(criterios=[dict(n=1, puntaje=99, comentario="Bien sumado el art. 41 bis")], aciertos=["Zaffaroni estaría de acuerdo"], consejo="Leé Fallos: 999:1",
-                        reformulaciones=[dict(dijo="la víctima describió el arma", mejor="Aplique el art. 80"), dict(dijo="el hecho ocurrió de noche", mejor="Era de noche.")])
+                        reformulaciones=[dict(dijo="el hecho ocurrió de noche", mejor="El acusado planificó con frialdad otro golpe junto a cómplices"), dict(dijo="la víctima describió el arma", mejor="Aplique el art. 80"), dict(dijo="el hecho ocurrió de noche", mejor="Era de noche.")])
         p, e = ia.preguntar, ia.estado; ia.preguntar, ia.estado = falsa, lambda c: dict(lista=True, motivo="", modelos=[])
         try: v = recorrer("s02"); d = v["devolucion"]
         finally: ia.preguntar, ia.estado = p, e
-        self.assertTrue(d["con_ia"], d["aviso"]); self.assertEqual([x["estado"] for x in d["puntos"][:3]], ["parcial", "si", "no"])
+        self.assertTrue(d["con_ia"], d["aviso"]); self.assertEqual([x["estado"] for x in d["puntos"][:3]], ["no", "si", "no"])
         self.assertEqual((d["criterios"][0]["puntaje"], d["criterios"][0]["comentario"], d["consejo"]), (10, "", ""))
-        self.assertEqual([x["problema"] for x in d["errores"]], [nu.PROGRAMA[1]["errores"][1]]); self.assertEqual([x["mejor"] for x in d["reformulaciones"]], ["Era de noche."])
+        self.assertEqual([x["problema"] for x in d["errores"]], [nu.PROGRAMA[1]["errores"][1]])  # omisión: no habló del segundo golpe; self.assertEqual([x["mejor"] for x in d["reformulaciones"]], ["Era de noche."])
         self.assertEqual({c["cita"] for c in d["citas_ia"]}, {"Zaffaroni"})
         r = pedir("POST", f"/api/sesion/{v['id']}/autoevaluar", dict(estados=["si"] * len(d["puntos"]), errores=[]))[1]["devolucion"]
         self.assertEqual(r["errores"], []); self.assertGreater(r["puntaje"], d["puntaje"])
+
+    def test_objecion_a_sugestivas(self):
+        for x in ("¿No es cierto que mintió?", "Usted no lo vio, ¿verdad?", "¿Es cierto que estaba oscuro?", "Había poca luz, ¿no?"): self.assertTrue(nu.RE_SUGESTIVA.search(x), x)
+        for x in ("¿A qué distancia estaba?", "¿Qué escribió en el acta?", "¿Cómo era la luz de la cuadra?", "¿Vio el rostro o no lo vio?"): self.assertFalse(nu.RE_SUGESTIVA.search(x), x)
 
     def test_material_propio(self):
         i = pedir("POST", "/api/material?nombre=apunte.txt", "Apunte sobre la prevaricación jurisdiccional estudiada en clase, con ejemplos varios.".encode())[1]["id"]

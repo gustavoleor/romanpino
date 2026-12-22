@@ -190,6 +190,9 @@ class Servidor(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = os.name != "nt"  # en Windows permitiría dos copias en el mismo puerto
 
+    def handle_error(self, request, client_address):  # el navegador cortó la conexión: no es un error de la app
+        if not isinstance(sys.exc_info()[1], ConnectionError): super().handle_error(request, client_address)
+
 
 def main():
     url = f"http://127.0.0.1:{PUERTO}/"

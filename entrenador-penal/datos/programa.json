@@ -42,7 +42,7 @@
    "Invoca la duda del art. 406 CPP Córdoba sobre hechos concretos, no como fórmula."
   ],
   "errores": [
-   "Pedir la escala del arma de fuego apta sin prueba de la aptitud.",
+   "Pedir la escala del arma de fuego apta, de seis años y ocho meses a veinte años, sin prueba de la aptitud.",
    "Sumar el art. 41 bis cuando el arma ya califica el robo.",
    "Decir «está probado» sin nombrar la prueba."
   ],
@@ -50,7 +50,21 @@
    "Doctor/a, si la cámara no muestra el arma, ¿en qué funda usted que existió?",
    "¿Qué pena solicita en concreto y por qué?"
   ],
-  "guion": "Señores jueces: ocho minutos y cinco cuadras. Esa es la distancia entre el arma apoyada en el costado de Marina y el teléfono de Marina en el bolsillo del acusado. Voy a tratar tres puntos: qué pasó, quién fue y cómo se llama legalmente lo que hizo. […] El arma no apareció, y por eso no les pido la pena del arma apta para el disparo. Les pido la que la ley previó exactamente para este caso."
+  "guion": "Señores jueces: ocho minutos y cinco cuadras. Esa es la distancia entre el arma apoyada en el costado de Marina y el teléfono de Marina en el bolsillo del acusado. Voy a tratar tres puntos: qué pasó, quién fue y cómo se llama legalmente lo que hizo. […] El arma no apareció, y por eso no les pido la pena del arma apta para el disparo. Les pido la que la ley previó exactamente para este caso.",
+  "detecta": [
+   [
+    "di",
+    "(seis|6) años y (ocho|8)|veinte años|20 años|arma apta"
+   ],
+   [
+    "di",
+    "\\b41\\b|cuarenta y uno"
+   ],
+   [
+    "di",
+    "(est[áa]|qued[óo]) probad"
+   ]
+  ]
  },
  {
   "id": "s02",
@@ -101,7 +115,21 @@
    "Si el cuchillo ya estaba en el suelo, ¿qué estaba repeliendo su defendido?",
    "¿Está reconociendo un exceso, doctor/a?"
   ],
-  "guion": "Señores jueces: el domingo a las siete de la tarde, Ramón estaba en su casa y el cuchillo vino de enfrente. Les pido que juzguen esos segundos desde el jardín de Ramón y no desde esta sala. Voy a demostrar que hubo agresión, que la respuesta fue racional y que no hubo provocación. Y voy a hablar del segundo golpe, porque la defensa no lo esconde."
+  "guion": "Señores jueces: el domingo a las siete de la tarde, Ramón estaba en su casa y el cuchillo vino de enfrente. Les pido que juzguen esos segundos desde el jardín de Ramón y no desde esta sala. Voy a demostrar que hubo agresión, que la respuesta fue racional y que no hubo provocación. Y voy a hablar del segundo golpe, porque la defensa no lo esconde.",
+  "detecta": [
+   [
+    "di",
+    "proporcional"
+   ],
+   [
+    "falta",
+    "segundo golpe|dos golpes|otro golpe|golpe en la cabeza|golpes"
+   ],
+   [
+    "di",
+    "atenuante|atenu[ae]"
+   ]
+  ]
  },
  {
   "id": "s03",
@@ -159,7 +187,21 @@
    "¿Qué prueba tiene de que el imputado envió a su hermano?",
    "¿Por qué no alcanza con una prohibición de contacto y un dispositivo electrónico?"
   ],
-  "guion": "Señor juez: esta audiencia no decide si Nicolás B. es culpable. Decide si Carla podrá declarar sin miedo. La amenaza no fue «te mato» a secas. Fue «si me denunciás, te mato». El objeto de la amenaza es este proceso. Sobre ese dato voy a fundar el peligro de entorpecimiento."
+  "guion": "Señor juez: esta audiencia no decide si Nicolás B. es culpable. Decide si Carla podrá declarar sin miedo. La amenaza no fue «te mato» a secas. Fue «si me denunciás, te mato». El objeto de la amenaza es este proceso. Sobre ese dato voy a fundar el peligro de entorpecimiento.",
+  "detecta": [
+   [
+    "di",
+    "gravedad|grav[íi]sim|alarma|repudi"
+   ],
+   [
+    "di",
+    "g[óo]ngora"
+   ],
+   [
+    "falta",
+    "medida|prohibici[óo]n|alternativ|tobillera|electr[óo]nic|domiciliaria"
+   ]
+  ]
  },
  {
   "id": "s04",
@@ -213,7 +255,21 @@
    "Entonces, ¿qué hacía su defendido con una barreta a las tres de la mañana?",
    "Si no es tentativa de robo, ¿es violación de domicilio?"
   ],
-  "guion": "Señores jueces: la barreta estaba dentro de una mochila y la mochila estaba cerrada. En ese detalle cabe toda la diferencia entre preparar y ejecutar. La acusación pide que castiguemos una sospecha. La ley exige un comienzo de ejecución. Voy a demostrar que ese comienzo no se probó."
+  "guion": "Señores jueces: la barreta estaba dentro de una mochila y la mochila estaba cerrada. En ese detalle cabe toda la diferencia entre preparar y ejecutar. La acusación pide que castiguemos una sospecha. La ley exige un comienzo de ejecución. Voy a demostrar que ese comienzo no se probó.",
+  "detecta": [
+   [
+    "di",
+    "teor[íi]a"
+   ],
+   [
+    "di",
+    "\\b44\\b|tercio|mitad|escala"
+   ],
+   [
+    "falta",
+    "domicilio"
+   ]
+  ]
  },
  {
   "id": "s05",
@@ -264,7 +320,21 @@
    "¿Mantiene la fiscalía la agravante de velocidad?",
    "¿Por qué no acusa por homicidio simple, como pide la familia?"
   ],
-  "guion": "Emilio A. salió de su casa a las cinco y media para ir a trabajar. A las seis menos diez estaba muerto. Esta fiscalía va a probar tres cosas: que el semáforo estaba en rojo desde hacía cuatro segundos, que el acusado tenía 1,21 gramos de alcohol en sangre y que por eso Emilio murió."
+  "guion": "Emilio A. salió de su casa a las cinco y media para ir a trabajar. A las seis menos diez estaba muerto. Esta fiscalía va a probar tres cosas: que el semáforo estaba en rojo desde hacía cuatro segundos, que el acusado tenía 1,21 gramos de alcohol en sangre y que por eso Emilio murió.",
+  "detecta": [
+   [
+    "di",
+    "velocidad|\\b88\\b"
+   ],
+   [
+    "di",
+    "probad|qued[óo] demostrad|qued[óo] acreditad"
+   ],
+   [
+    "di",
+    "\\bdolo"
+   ]
+  ]
  },
  {
   "id": "s06",
@@ -317,7 +387,21 @@
    "Si no había auto, ¿había robo?",
    "¿Qué imaginaba su defendido que pasaría con la farmacéutica?"
   ],
-  "guion": "Matías se equivocó y lo reconoció. Esta defensa no viene a pedir que no se lo juzgue. Viene a pedir que se lo juzgue por lo que hizo y por lo que quiso, y no por una cuchilla que estaba en la mochila de otro. El Código tiene un artículo escrito para esta situación: el 47."
+  "guion": "Matías se equivocó y lo reconoció. Esta defensa no viene a pedir que no se lo juzgue. Viene a pedir que se lo juzgue por lo que hizo y por lo que quiso, y no por una cuchilla que estaba en la mochila de otro. El Código tiene un artículo escrito para esta situación: el 47.",
+  "detecta": [
+   [
+    "di",
+    "no particip|ninguna participaci|inocente|absol|ajeno"
+   ],
+   [
+    "falta",
+    "\\b47\\b|cuarenta y siete"
+   ],
+   [
+    "di",
+    "que corresponda"
+   ]
+  ]
  },
  {
   "id": "s07",
@@ -371,7 +455,21 @@
    "Si usted mismo admite que no hay ventas, ¿por qué no es consumo?",
    "¿Cómo compatibiliza su pedido con el fallo «Vega Giménez»?"
   ],
-  "guion": "Señores jueces: una acusación seria empieza por reconocer lo que no tiene. No tenemos compradores, mensajes ni envoltorios fraccionados. Tenemos una balanza con restos de cocaína, dinero y once gramos. La pregunta es qué permiten afirmar esos tres datos juntos, y qué no."
+  "guion": "Señores jueces: una acusación seria empieza por reconocer lo que no tiene. No tenemos compradores, mensajes ni envoltorios fraccionados. Tenemos una balanza con restos de cocaína, dinero y once gramos. La pregunta es qué permiten afirmar esos tres datos juntos, y qué no.",
+  "detecta": [
+   [
+    "di",
+    "no (prob|demostr|acredit|justific)"
+   ],
+   [
+    "di",
+    "arriola"
+   ],
+   [
+    "falta",
+    "fraccion|envoltorio|envuelt|un solo paquete"
+   ]
+  ]
  },
  {
   "id": "s08",
@@ -424,7 +522,21 @@
    "La señora firmó el acta. ¿Por qué no deberíamos creerle al acta?",
    "¿Pretende que el tribunal ignore que la notebook era robada?"
   ],
-  "guion": "Señor juez: «Tenemos que pasar». Eso le dijeron a Rosa a las once y media de la noche, con su hijo ya detenido en la vereda. No le preguntaron. No le avisaron que podía negarse. Y a la una de la mañana le hicieron firmar que había consentido. Vengo a pedir la exclusión de lo que se obtuvo de ese modo."
+  "guion": "Señor juez: «Tenemos que pasar». Eso le dijeron a Rosa a las once y media de la noche, con su hijo ya detenido en la vereda. No le preguntaron. No le avisaron que podía negarse. Y a la una de la mañana le hicieron firmar que había consentido. Vengo a pedir la exclusión de lo que se obtuvo de ese modo.",
+  "detecta": [
+   [
+    "di",
+    "fiorentino"
+   ],
+   [
+    "di",
+    "nulidad de tod|todo lo actuado|toda la causa|todo el proceso"
+   ],
+   [
+    "falta",
+    "oportun|\\b383\\b|en t[ée]rmino|apertura|plazo|caduc"
+   ]
+  ]
  },
  {
   "id": "s09",
@@ -475,7 +587,15 @@
    "Si usó su nombre real y su propia cuenta, ¿dónde está el ardid?",
    "¿Son cinco hechos o uno solo?"
   ],
-  "guion": "Una llave, un anuncio y cinco reservas para el mismo día. Con eso, Verónica H. se quedó con el dinero de cinco personas. Voy a describir cada hecho en el mismo orden: fecha, víctima, engaño y monto. Después voy a explicar por qué esto no es un contrato incumplido, sino una estafa."
+  "guion": "Una llave, un anuncio y cinco reservas para el mismo día. Con eso, Verónica H. se quedó con el dinero de cinco personas. Voy a describir cada hecho en el mismo orden: fecha, víctima, engaño y monto. Después voy a explicar por qué esto no es un contrato incumplido, sino una estafa.",
+  "detecta": [
+   null,
+   null,
+   [
+    "falta",
+    "civil|contrat|contract|incumpl"
+   ]
+  ]
  },
  {
   "id": "s10",
@@ -528,7 +648,18 @@
    "Fueron dos hechos en 48 horas. ¿Por qué deberíamos confiar en que no habrá un tercero?",
    "¿Qué reglas de conducta propone en concreto?"
   ],
-  "guion": "El señor fiscal pide tres años y ocho meses. Ocho meses. Esa es la distancia entre que Luciano siga trabajando, estudiando y en tratamiento, o que todo eso se corte. Voy a explicar primero la escala, después los atenuantes y por último qué obligaciones está dispuesto a cumplir."
+  "guion": "El señor fiscal pide tres años y ocho meses. Ocho meses. Esa es la distancia entre que Luciano siga trabajando, estudiando y en tratamiento, o que todo eso se corte. Voy a explicar primero la escala, después los atenuantes y por último qué obligaciones está dispuesto a cumplir.",
+  "detecta": [
+   [
+    "falta",
+    "doce|\\b12\\b"
+   ],
+   [
+    "di",
+    "condicional|suspenso"
+   ],
+   null
+  ]
  },
  {
   "id": "s11",
@@ -584,7 +715,18 @@
    "¿Por qué tardó nueve días en denunciar?",
    "Si sacamos la declaración de la víctima, ¿qué prueba queda?"
   ],
-  "guion": "Señores jueces: a las 19.22 se cerró la oficina con el código del acusado. A las 20.14 Paula escribió: «Me pasó algo horrible con Hugo». Ese mensaje existía antes de cualquier problema con la renovación. Les propongo examinar su relato con tres preguntas: si es coherente, si está corroborado y si hay una razón para mentir."
+  "guion": "Señores jueces: a las 19.22 se cerró la oficina con el código del acusado. A las 20.14 Paula escribió: «Me pasó algo horrible con Hugo». Ese mensaje existía antes de cualquier problema con la renovación. Les propongo examinar su relato con tres preguntas: si es coherente, si está corroborado y si hay una razón para mentir.",
+  "detecta": [
+   [
+    "di",
+    "pericia|psic[óo]log"
+   ],
+   [
+    "falta",
+    "\\bhora|18[.:]30|\\b19\\b|imprecis|seis y media"
+   ],
+   null
+  ]
  },
  {
   "id": "s12",
@@ -636,6 +778,17 @@
    "El código dice que la oposición fiscal es vinculante. ¿Qué margen tengo?",
    "¿Y si la fiscal funda ahora su oposición?"
   ],
-  "guion": "Señor juez: la fiscalía dijo «razones de política criminal» y no dijo cuáles. Voy a mostrar que se cumplen todos los requisitos, que el máximo de seis años no es un obstáculo y que la ley solo declara vinculante la oposición fundamentada. Termino con una propuesta concreta de reparación."
+  "guion": "Señor juez: la fiscalía dijo «razones de política criminal» y no dijo cuáles. Voy a mostrar que se cumplen todos los requisitos, que el máximo de seis años no es un obstáculo y que la ley solo declara vinculante la oposición fundamentada. Termino con una propuesta concreta de reparación.",
+  "detecta": [
+   [
+    "di",
+    "vincul|oposici[óo]n"
+   ],
+   null,
+   [
+    "di",
+    "confes|reconoci"
+   ]
+  ]
  }
 ]

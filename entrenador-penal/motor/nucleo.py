@@ -366,7 +366,7 @@ def _contexto(s):
         return f"Ejercicio de expresión oral: {e['titulo']}. Consigna: {e['consigna']}", s["respuestas"]["oral"]["texto"], [], PRACTICA["piezas"]["habla"]["criterios"], []
     if s["tipo"] == "audiencia":
         a = escenario(s["ref"])
-        dial = "\n".join(("ALUMNO: " if t["de"] == "yo" else f"{a['voz'].upper()}: ") + t["texto"] for t in s["turnos"])
+        dial = "\n".join(("ALUMNO: " if t["de"] == "yo" else f"{(t.get('quien') or a['voz']).upper()}: ") + t["texto"] for t in s["turnos"])
         return (f"Audiencia simulada: {a['titulo']}. El alumno actúa como {s['rol']}.\nHechos: {a['hechos']}\n\nDiálogo completo:\n{dial}",
                 "\n".join(t["texto"] for t in s["turnos"] if t["de"] == "yo"), a["fiscal"] if s["rol"] == "fiscal" else a["defensa"], PRACTICA["piezas"][a["pieza"]]["criterios"], a["fuentes"])
     c = caso(s["ref"])
@@ -437,50 +437,71 @@ def _evaluar(sid):
         _poner(sid, estado="error", error=f"No se pudo completar la evaluación: {e}")
 
 
-RE_JURIDICO = re.compile(r"jur[ií]dic|legal|norma|escala|garant[ií]a|requisitos|excepciones|subsunci|art\.", re.I)
+FORMA = ["Claridad de las frases", "Orden del discurso", "Anuncio de los temas y transiciones", "Fuerza persuasiva", "Apertura y cierre"]
 
 
 def _con_derecho(x):
     """¿El comentario se mete en cuestiones legales? Un modelo chico se equivoca ahí, así que esos no se muestran."""
-    return bool(tx.RE_ART.search(x) or tx.RE_FALLOS.search(x) or re.search(r"\b(inciso|agravante|atenuante|c[oó]digo|jurisprudencia|doctrina|encuadre|calificaci[oó]n legal|tipo penal)\b", x, re.I))
+    return bool(tx.RE_ART.search(x) or tx.RE_FALLOS.search(x) or re.search(r"\b(art[ií]culos?|inciso|agravante|delito|condena(?:r|rlo|ción)?|atenuante|c[oó]digo|jurisprudencia|doctrina|encuadre|calificaci[oó]n legal|tipo penal)\b", x, re.I))
+
+
+def _frases(texto):
+    """Parte la exposición en frases numeradas: la IA señala números y la cita la arma el código."""
+    fr = [f.strip() for f in re.split(r"(?<=[.!?…])\s+|\n+", texto) if len(f.split()) > 1]
+    out = []
+    for f in fr:  # sin puntuación (habla corrida) se corta cada 30 palabras
+        w = f.split()
+        out += [" ".join(w[i:i + 30]) for i in range(0, len(w), 30)] if len(w) > 45 else [f]
+    return out[:260]
+
+
+def _detectar(cfg, frases, pts, errs, aviso=lambda n, m: None):
+    """Devuelve ([(estado, cita)], [cita o None]) para puntos y errores."""
+    num = "\n".join(f"[{i}] {f}" for i, f in enumerate(frases, 1))
+    base = f"EXPOSICIÓN DEL ALUMNO, frase por frase (transcripción automática: puede haber palabras mal oídas, interpretalas por el contexto):\n{num}\n\n"
+    sis = "Sos un corrector preciso. Decidís si una idea está o no en una exposición oral. Cuenta el sentido, no las palabras exactas. No opinás sobre derecho."
+    est = {"type": "string", "enum": ["si", "parcial", "no"]}
+    qp = "¿El alumno dijo esto? «{}»\n«frases»: números de las frases que lo contienen (lista vacía si ninguna). «estado»: «si» si está dicho, «parcial» si falta una parte importante, «no» si no aparece."
+    qe = "Este sería un error: «{}»\n¿El alumno lo cometió? «frases»: números de las frases donde lo comete (lista vacía si ninguna). «estado»: «si» solo si lo comete de manera evidente; «no» si no lo comete, si es dudoso o si dice lo contrario."
+    pedidos = [(p, qp) for p in pts] + [(e, qe) for e in errs]
+    if cfg["ia"] == "nube":  # un solo pedido, para no agotar el cupo gratuito
+        r = ia.preguntar(cfg, sis, base + "Respondé cada consulta, en orden y con su número «n»:\n\n" + "\n\n".join(f"Consulta {i}. {q.format(x)}" for i, (x, q) in enumerate(pedidos, 1)),
+                         _obj(respuestas=_lista(_obj(n=N_, frases=_lista(N_), estado=est), len(pedidos), len(pedidos))), 0, 2000)
+        d = {_int(x.get("n"), 0, 999, 0): x for x in r.get("respuestas", []) if isinstance(x, dict)}
+        rs = [d.get(i, {}) for i in range(1, len(pedidos) + 1)]
+    else:  # local: preguntas chicas con el mismo comienzo, que Ollama reutiliza
+        rs = []
+        for i, (x, q) in enumerate(pedidos, 1):
+            aviso(i, len(pedidos))
+            rs.append(ia.preguntar(cfg, sis, base + q.format(x), _obj(frases=_lista(N_, 0, 5), estado=est), 0, 120))
+    out = []
+    for r in rs:
+        ns = [n for n in r.get("frases") or [] if isinstance(n, int) and 1 <= n <= len(frases)]
+        e = r.get("estado") if r.get("estado") in ("si", "parcial", "no") else "no"
+        out.append((e if ns else "no", " ".join(frases[n - 1] for n in sorted(set(ns))[:3])))
+    return [(e, c if e != "no" else "") for e, c in out[:len(pts)]], [c if e == "si" else None for e, c in out[len(pts):]]
 
 
 def _con_ia(sid, s, cfg, ctx, texto, pts, crits, refs, d):
     """La IA detecta y comenta la forma. Lo jurídico sale siempre de las claves ya escritas del caso."""
     dicho = texto[:14000]
     c = caso(s["ref"]) if s["tipo"] == "caso" else {}
-    errs = c.get("errores", [])
     if pts:
-        _poner(sid, paso="Comparando tu exposición con los puntos clave del caso")
-        prim = f"\n\nPRIMERA RESPUESTA DEL ALUMNO, antes de estudiar: «{s['respuestas'].get('problema', '')[:1500]}»" if c else ""
-        esq = dict(puntos=_lista(_obj(n=N_, cita=S, estado={"type": "string", "enum": ["si", "parcial", "no"]}), len(pts), len(pts)))
-        if c:
-            esq["errores"] = _lista(_obj(n=N_, cita=S, cometido={"type": "boolean"}), len(errs), len(errs))
-            esq["problema"] = {"type": "string", "enum": ["si", "parcial", "no"]}
-        r = ia.preguntar(cfg, PROFE, f"{ctx}\n\nEXPOSICIÓN DEL ALUMNO (transcripción automática, puede tener errores de oído):\n«{dicho}»{prim}\n\nPUNTOS CLAVE:\n" +
-                         "\n".join(f"{i}. {p}" for i, p in enumerate(pts, 1)) +
-                         "\n\nPara cada punto copiá primero en «cita», palabra por palabra, el fragmento de la exposición que lo desarrolla (máximo 25 palabras; vacía si no está). Después poné «estado»: «si» si lo desarrolló, «parcial» si solo lo mencionó, «no» si no está." +
-                         (("\n\nERRORES POSIBLES:\n" + "\n".join(f"{i}. {e}" for i, e in enumerate(errs, 1)) +
-                           "\n\nPara cada error posible, copiá en «cita» el fragmento donde el alumno lo comete (vacía si no lo comete) y poné «cometido» en true solo si lo comete con claridad.\n"
-                           "En «problema» indicá si la primera respuesta apuntó al problema jurídico central: si, parcial o no.") if c else ""),
-                         _obj(**esq), .1, 1400)
-        dados = {_int(p.get("n"), 0, 99, 0): p for p in r.get("puntos", []) if isinstance(p, dict)}
-        for i, p in enumerate(d["puntos"], 1):
-            x = dados.get(i, {}); e = x.get("estado") if x.get("estado") in ("si", "parcial", "no") else "no"
-            cita = _limpio(x.get("cita"), 260); ok = tx.cita_en_texto(cita, texto)
-            # si la IA no puede mostrar dónde lo dijiste, no cuenta como cumplido
-            if not ok:
-                e = "parcial" if e == "si" else e; cita = ""
-            p.update(estado=e, cita=cita)
-        for x in r.get("errores", []):
-            n = _int(x.get("n"), 0, 99, 0) if isinstance(x, dict) else 0
-            if 1 <= n <= len(errs) and x.get("cometido") is True and tx.cita_en_texto(x.get("cita"), texto):
-                d["errores"].append(dict(dijo=_limpio(x["cita"], 300), problema=errs[n - 1]))
-        d["problema"] = r.get("problema") if r.get("problema") in ("si", "parcial", "no") else ""
+        frases = _frases(dicho.replace("[Respuesta al tribunal] ", ""))
+        # errores del caso: solo se consulta por los que tienen palabras que los delatan; las omisiones las ve el código
+        errs = []
+        for e, g in zip(c.get("errores", []), c.get("detecta", [])) if s["rol"] == c.get("rol") else []:
+            if not g: continue
+            en = [f for f in frases if re.search(g[1], f, re.I)]
+            if g[0] == "falta" and not en: d["errores"].append(dict(dijo="", problema=e))
+            elif g[0] == "di" and en: errs.append((e, en))
+        ps, es = _detectar(cfg, frases, pts, [e for e, _ in errs], lambda n, m: _poner(sid, paso=f"Buscando los puntos clave en tu exposición ({n} de {m})"))
+        for p, (e, cita) in zip(d["puntos"], ps): p.update(estado=e, cita=_limpio(cita, 420))
+        d["errores"] += [dict(dijo=_limpio(" ".join(en[:2]), 420), problema=e) for (e, en), cita in zip(errs, es) if cita]
     _poner(sid, paso="Preparando las mejores versiones de tus frases")
-    crits = [x for x in crits if not RE_JURIDICO.search(x)]
+    if s["tipo"] == "caso": crits = FORMA
     r = ia.preguntar(cfg, "Sos entrenador de oratoria forense en Argentina. Evaluás SOLO la forma de hablar: claridad, orden, precisión de las palabras y fuerza persuasiva. "
-                     "No opinás sobre derecho: no menciones artículos, normas, agravantes ni si la calificación es correcta. Le hablás de vos al alumno, en español rioplatense, sin halagos vacíos.",
+                     "No opinás sobre derecho: no menciones artículos, normas, agravantes ni si la calificación es correcta. Le hablás de vos al alumno, en español rioplatense, con respeto: ni halagos vacíos ni frases hirientes. No critiques números o palabras raras: son fallas de la transcripción.",
                      f"{ctx}\n\nEXPOSICIÓN DEL ALUMNO (transcripción automática; ignorá las palabras mal oídas):\n«{dicho}»\n\n"
                      "- criterios: puntaje de 0 a 10 y un comentario concreto de una o dos frases para cada uno, en este orden: " + "; ".join(f"{i}. {c}" for i, c in enumerate(crits, 1)) + ".\n"
                      "- aciertos: hasta 2 cosas puntuales que hizo bien al hablar.\n"
@@ -496,9 +517,11 @@ def _con_ia(sid, s, cfg, ctx, texto, pts, crits, refs, d):
     d["aciertos"] = [x for y in r.get("aciertos", []) if (x := sin(_limpio(y, 400)))][:2]
     for x in r.get("reformulaciones", []):
         if not isinstance(x, dict): continue
-        dijo, mejor = _limpio(x.get("dijo"), 400), _limpio(x.get("mejor"), 500)
+        dijo, mejor = (_limpio(x.get(k), 500).strip('"«»“” ') for k in ("dijo", "mejor"))
+        base, nueva = set(_tok(dijo)), set(_tok(mejor))
+        if len(nueva - base) > max(3, .6 * len(nueva)): continue  # agregó contenido en vez de mejorar la frase
         nuevos = set(re.findall(r"\d+", mejor)) - set(re.findall(r"\d+", dijo))
-        if mejor and not nuevos and tx.cita_en_texto(dijo, texto) and tx.normalizar(dijo) != tx.normalizar(mejor) and (_con_derecho(dijo) or not _con_derecho(mejor)):
+        if mejor and not nuevos and tx.cita_en_texto(dijo, texto) and tx.normalizar(dijo) != tx.normalizar(mejor) and not (_con_derecho(mejor) and not _con_derecho(dijo)):
             d["reformulaciones"].append(dict(dijo=dijo, mejor=mejor))
     d["consejo"] = sin(_limpio(r.get("consejo")))
     propio = " ".join([c["comentario"] for c in d["criterios"]] + d["aciertos"] + [x["mejor"] for x in d["reformulaciones"]] + [d["consejo"]])
@@ -529,6 +552,9 @@ def replica_ia(sid):
     return s
 
 
+RE_SUGESTIVA = re.compile(r"no es (?:cierto|verdad)|es (?:cierto|verdad) que|(?:cierto|verdad|correcto|no)\s*\?|o no\s*\?|usted (?:sabe|admite|reconoce) que|(?:confirm|admit|reconoc)[ae] que", re.I)
+
+
 def turno(sid, txt, segundos):
     txt = str(txt).strip()[:6000]
     if len(txt.split()) < 2: raise Aviso("No llegó ninguna intervención. Grabá o escribí la tuya.")
@@ -539,25 +565,39 @@ def turno(sid, txt, segundos):
     hist = [dict(role="user" if t["de"] == "yo" else "assistant", content=t["texto"]) for t in s["turnos"][-12:]]
     if hist and hist[0]["role"] == "assistant":
         hist.insert(0, dict(role="user", content="(Comienza la audiencia.)"))
-    resp = ia.preguntar(config(), f"Simulás una audiencia penal en Córdoba, Argentina. {a['ia']}\nEl alumno actúa como {s['rol']}. Hechos del caso: {a['hechos']}\n"
+    quien = None
+    if a["pieza"] in ("interrogatorio", "contraexamen") and RE_SUGESTIVA.search(txt):
+        resp = "No ha lugar. La pregunta es sugestiva: contiene la respuesta. Reformule, doctor o doctora."; quien = "Presidente del tribunal"
+    else: resp = ia.preguntar(config(), f"Simulás una audiencia penal en Córdoba, Argentina. {a['ia']}\nEl alumno actúa como {s['rol']}. Hechos del caso: {a['hechos']}\n"
                         f"Normas que podés mencionar, y ninguna otra:\n{_fuentes_txt(a['fuentes'], 700, 4000)}\n"
-                        "Reglas: no salgas del personaje, no evalúes, no expliques, no inventes fallos ni autores, máximo 60 palabras, texto plano para ser leído en voz alta.",
-                        hist + [dict(role="user", content=txt)], None, .5, 260)
+                        "Reglas: no salgas del personaje, no evalúes, no expliques, no inventes fallos ni autores, respetá las fechas, distancias y cantidades de los hechos tal como están escritas, máximo 60 palabras, texto plano para ser leído en voz alta.",
+                        hist + [dict(role="user", content=txt)], None, .3, 260)
     resp = _limpio(re.sub(r"[*_#]", "", resp), 900)
     with candado:
         s = sesion(sid)
         seg = max(0, min(float(segundos or 0), LIMITE)) or len(txt.split()) / 2.3
-        s["turnos"] += [dict(de="yo", texto=txt, segundos=round(seg, 1)), dict(de="sala", texto=resp)]
+        s["turnos"] += [dict(de="yo", texto=txt, segundos=round(seg, 1)), dict(de="sala", texto=resp, quien=quien)]
         s["usados"] = round(s["usados"] + seg + len(resp.split()) / 2.5); guardar(s)
     return s
+
+
+def _clases(q, n=2):
+    """Las secciones de las clases ya escritas que mejor responden la pregunta."""
+    qs, out = set(_tok(q)), []
+    for c in PROGRAMA:
+        for sec in re.split(r"\n\n(?=## )", c["clase"]):
+            tk = _tok(sec + " " + c["titulo"] + " " + c["delito"]); p = sum(min(tk.count(w), 4) for w in qs) / (len(tk) ** .3)
+            if p: out.append((p, re.sub(r"\[\[([^\]]+)\]\]", lambda m: fuente(m[1]).get("corto") or fuente(m[1])["titulo"], sec)))
+    return [x for _, x in sorted(out, reverse=True)[:n]]
 
 
 def preguntar_profe(q):
     q = str(q).strip()[:3000]
     if len(q) < 4: raise Aviso("Escribí la pregunta.")
-    fs = buscar(q, 6)
+    fs = buscar(q, 4)
     if not fs: raise Aviso("No encontré fuentes en la biblioteca sobre ese tema.")
-    r = ia.preguntar(config(), PROFE, "FUENTES:\n" + "\n".join(f"[{f['titulo']}] {f['texto'][:1000]}" for f in fs) + f"\n\nPREGUNTA: {q}\n\nContestá en no más de 180 palabras, citando entre paréntesis el artículo o fallo que usás. Si las fuentes no alcanzan, decilo.", None, .2, 700)
+    r = ia.preguntar(config(), PROFE, "FUENTES:\n" + "\n".join(f"[{f['titulo']}] {f['texto'][:3200]}" for f in fs) + "\n\nAPUNTES DE CLASE YA CONTROLADOS:\n" + "\n\n".join(_clases(q)) +
+                     f"\n\nPREGUNTA: {q}\n\nContestá directo, en no más de 180 palabras y en párrafos breves, citando entre paréntesis el artículo o fallo que usás. Los apuntes de clase valen más que tu memoria. Si las fuentes no alcanzan, decilo en una frase.", None, .1, 700)
     return dict(respuesta=r, fuentes=fs, citas=[c for c in tx.buscar_citas(r, CORPUS, [f["ref"] for f in fs]) if c["estado"] == "no"])
 
 
